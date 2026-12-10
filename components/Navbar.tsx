@@ -37,7 +37,7 @@ export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
       const provider = new BrowserProvider(window.ethereum as never);
       const accounts = await provider.send("eth_requestAccounts", []);
       const network = await provider.getNetwork();
-      if (network.chainId !== 80002n) {
+      if (network.chainId !== BigInt(80002)) {
         await provider.send("wallet_switchEthereumChain", [{ chainId: "0x13882" }]);
       }
       if (Array.isArray(accounts) && accounts[0]) setWallet(accounts[0] as string);
