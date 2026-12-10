@@ -4,7 +4,7 @@ import { ethersAdapter, networks, projectId } from "@/config/reown";
 const metadata = {
   name: "Regalium",
   description: "The player-powered gaming ecosystem, connected by RGLM.",
-  url: typeof window !== "undefined" ? window.location.origin : "https://regalium.app",
+  url: typeof window !== "undefined" ? window.location.origin : "https://localhost",
   icons: [],
 };
 
