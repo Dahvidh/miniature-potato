@@ -1,5 +1,3 @@
-"use client";
-
 const artCardsRow1 = [
   { title: "Regalium Arena", tag: "Gaming", color: "from-sky-500/30 to-indigo-600/30" },
   { title: "RGLM Player Rewards", tag: "Rewards", color: "from-amber-500/30 to-orange-600/30" },
