@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
 import "@/config/reown-client";
-import { appKit } from "@/config/reown-client";
 
 export function WalletConnectControl() {
   const { open } = useAppKit();
