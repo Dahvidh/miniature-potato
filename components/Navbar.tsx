@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Sparkles, Gamepad2, Compass } from "lucide-react";
-import { useAppKit, useAppKitAccount } from "@reown/appkit/react";
+
+
+const WalletConnectControl = dynamic(() => import("@/components/WalletConnectControl").then((mod) => mod.WalletConnectControl), { ssr: false });
 
 const gamesMenu = {
   skyMavis: [
@@ -20,8 +23,7 @@ const gamesMenu = {
 
 export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
   const [openDropdown, setOpenDropdown] = useState(false);
-  const { open } = useAppKit();
-  const { address, isConnected } = useAppKitAccount();
+  const [walletRequested, setWalletRequested] = useState(false);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 py-3">
@@ -76,9 +78,7 @@ export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
           <a href="#trailer" className="hover:text-amber-300 transition">Community</a>
         </div>
 
-        <button onClick={() => open({ view: "Connect" })} className="px-5 py-2.5 rounded-xl font-display text-sm tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_4px_0_#b45309] active:translate-y-0.5 hover:brightness-105 transition cursor-pointer">
-          {isConnected && address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "Connect wallet"}
-        </button>
+        {walletRequested ? <WalletConnectControl /> : <button onClick={() => setWalletRequested(true)} className="px-5 py-2.5 rounded-xl font-display text-sm tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_4px_0_#b45309] active:translate-y-0.5 hover:brightness-105 transition cursor-pointer">Connect wallet</button>}
       </nav>
     </header>
   );

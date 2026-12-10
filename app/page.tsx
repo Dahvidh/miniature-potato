@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
 import { WipMarquee } from "@/components/WipMarquee";
 import { StatsCounter } from "@/components/StatsCounter";
 import { EcosystemTabs } from "@/components/EcosystemTabs";
 import { TrailerSection, Footer } from "@/components/TrailerAndFooter";
-import { PresaleModal } from "@/components/PresaleModal";
+const PresaleModal = dynamic(() => import("@/components/PresaleModal").then((mod) => mod.PresaleModal), { ssr: false });
 
 export default function HomePage() {
   const [presaleOpen, setPresaleOpen] = useState(false);
@@ -20,7 +21,7 @@ export default function HomePage() {
       <EcosystemTabs />
       <TrailerSection />
       <Footer />
-      <PresaleModal open={presaleOpen} onClose={() => setPresaleOpen(false)} />
+      {presaleOpen && <PresaleModal open={presaleOpen} onClose={() => setPresaleOpen(false)} />}
     </main>
   );
 }
