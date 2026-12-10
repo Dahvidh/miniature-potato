@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import "@/config/reown-client";
 import { BrowserProvider, Contract, JsonRpcProvider, parseEther } from "ethers";
 import { useAppKit, useAppKitAccount, useAppKitProvider } from "@reown/appkit/react";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
