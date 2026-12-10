@@ -108,7 +108,7 @@ export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
           onClick={onOpenRegister}
           className="px-5 py-2.5 rounded-xl font-display text-sm tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_4px_0_#b45309] active:translate-y-0.5 hover:brightness-105 transition cursor-pointer"
         >
-          PRE-REGISTER
+          Connect wallet
         </button>
       </nav>
     </header>
