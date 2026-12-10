@@ -1,17 +1,17 @@
 "use client";
 
 const artCardsRow1 = [
-  { title: "Regalium Arena", tag: "Environment", color: "from-sky-500/30 to-indigo-600/30" },
-  { title: "RGLM Player Rewards", tag: "Character", color: "from-amber-500/30 to-orange-600/30" },
-  { title: "Competitive Game Modes", tag: "Worldbuilding", color: "from-emerald-500/30 to-teal-600/30" },
-  { title: "A Connected Game Economy", tag: "Combat", color: "from-rose-500/30 to-purple-600/30" },
+  { title: "Regalium Arena", tag: "Gaming", color: "from-sky-500/30 to-indigo-600/30" },
+  { title: "RGLM Player Rewards", tag: "Rewards", color: "from-amber-500/30 to-orange-600/30" },
+  { title: "Competitive Game Modes", tag: "Gameplay", color: "from-emerald-500/30 to-teal-600/30" },
+  { title: "A Connected Game Economy", tag: "Ecosystem", color: "from-rose-500/30 to-purple-600/30" },
 ];
 
 const artCardsRow2 = [
-  { title: "100 Million Fixed Supply", tag: "Gear", color: "from-cyan-500/30 to-blue-600/30" },
-  { title: "Polygon Network", tag: "Social", color: "from-lime-500/30 to-emerald-600/30" },
-  { title: "Community Participation", tag: "Animation", color: "from-green-500/30 to-teal-700/30" },
-  { title: "Digital Asset Utility", tag: "Tech Art", color: "from-fuchsia-500/30 to-indigo-600/30" },
+  { title: "100 Million Fixed Supply", tag: "Tokenomics", color: "from-cyan-500/30 to-blue-600/30" },
+  { title: "Polygon Network", tag: "Blockchain", color: "from-lime-500/30 to-emerald-600/30" },
+  { title: "Community Participation", tag: "Community", color: "from-green-500/30 to-teal-700/30" },
+  { title: "Digital Asset Utility", tag: "Utility", color: "from-fuchsia-500/30 to-indigo-600/30" },
 ];
 
 export function WipMarquee() {
