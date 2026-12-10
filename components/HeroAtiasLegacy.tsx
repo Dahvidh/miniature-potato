@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useOpenPresale } from "@/components/PresaleProvider";
 import { Play, Sparkles } from "lucide-react";
 
-export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void }) {
+export function HeroAtiasLegacy() {
+  const onOpenRegister = useOpenPresale();
   return (
     <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 px-4">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#1e3a5f_0%,_#0b131e_65%)]" />

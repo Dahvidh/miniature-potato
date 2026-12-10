@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useOpenPresale } from "@/components/PresaleProvider";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Sparkles, Gamepad2, Compass } from "lucide-react";
@@ -21,7 +22,8 @@ const gamesMenu = {
   ],
 };
 
-export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
+export function Navbar() {
+  const openPresale = useOpenPresale();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [walletRequested, setWalletRequested] = useState(false);
 
