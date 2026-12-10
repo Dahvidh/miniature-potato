@@ -21,7 +21,7 @@ export default function HomePage() {
       <EcosystemTabs />
       <TrailerSection />
       <Footer />
-      <PresaleModal open={presaleOpen} onClose={() => setPresaleOpen(false)} />
+      {presaleOpen && <PresaleModal open={presaleOpen} onClose={() => setPresaleOpen(false)} />}
     </main>
   );
 }
