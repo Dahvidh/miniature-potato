@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BrowserProvider, Contract, parseEther } from "ethers";
+import { BrowserProvider, Contract, JsonRpcProvider, parseEther } from "ethers";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
 
 const PRESALE_ADDRESS = "0xfe192ee4ace2d9848adb7f2aad874619ba410492";
@@ -35,7 +35,7 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
     if (!window.ethereum) return;
     setChecking(true);
     try {
-      const provider = new BrowserProvider(window.ethereum as never), contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
+      const provider = new JsonRpcProvider("https://rpc-amoy.polygon.technology"), contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
       const [active, closed, currentRate] = await Promise.all([contract.saleActive(), contract.saleClosed(), contract.rate()]);
       setSaleActive(Boolean(active)); setSaleClosed(Boolean(closed)); setRate(currentRate.toString());
     } catch (error) { console.error("Unable to read presale state", error); setMessage("Could not read the presale contract. Confirm Polygon Amoy is available in your wallet."); }
