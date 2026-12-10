@@ -32,7 +32,6 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
     }
   }
   async function refreshSale() {
-    if (!window.ethereum) return;
     setChecking(true);
     try {
       const provider = new JsonRpcProvider("https://rpc-amoy.polygon.technology"), contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
