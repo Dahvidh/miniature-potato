@@ -5,7 +5,7 @@ import { InitialRegaliumLoader } from "@/components/InitialRegaliumLoader";
 import "./globals.css";
 
 const fredoka = Fredoka({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Regalium — Play. Compete. Earn. Own.",
