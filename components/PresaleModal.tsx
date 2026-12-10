@@ -2,16 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BrowserProvider, Contract, JsonRpcProvider, parseEther } from "ethers";
+import { useAppKit, useAppKitAccount, useAppKitProvider } from "@reown/appkit/react";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
 
 const PRESALE_ADDRESS = "0xfe192ee4ace2d9848adb7f2aad874619ba410492";
 const AMOY_CHAIN_ID = BigInt(80002);
 const PRESALE_ABI = ["function buyTokens() external payable", "function saleActive() view returns (bool)", "function saleClosed() view returns (bool)", "function rate() view returns (uint256)"];
 
-declare global { interface Window { ethereum?: { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> } } }
-
-export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [wallet, setWallet] = useState("");
+export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose: () => void }) {
   const [amount, setAmount] = useState("1");
   const [saleActive, setSaleActive] = useState(false);
   const [saleClosed, setSaleClosed] = useState(false);
@@ -20,6 +18,9 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
   const [checking, setChecking] = useState(false);
   const [message, setMessage] = useState("");
   const [txHash, setTxHash] = useState("");
+  const { open } = useAppKit();
+  const { address, isConnected } = useAppKitAccount();
+  const { walletProvider } = useAppKitProvider("eip155");
   const estimatedTokens = useMemo(() => { const value = Number(amount), tokenRate = Number(rate); return Number.isFinite(value) && value > 0 ? (value * tokenRate).toLocaleString("en-US", { maximumFractionDigits: 4 }) : "0"; }, [amount, rate]);
 
   async function ensureAmoy(provider: BrowserProvider) {
@@ -37,28 +38,22 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
       const provider = new JsonRpcProvider("https://rpc-amoy.polygon.technology"), contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
       const [active, closed, currentRate] = await Promise.all([contract.saleActive(), contract.saleClosed(), contract.rate()]);
       setSaleActive(Boolean(active)); setSaleClosed(Boolean(closed)); setRate(currentRate.toString());
-    } catch (error) { console.error("Unable to read presale state", error); setMessage("Could not read the presale contract. Confirm Polygon Amoy is available in your wallet."); }
+    } catch (error) { console.error("Unable to read presale state", error); setMessage("Could not read the presale contract. Confirm Polygon Amoy is available."); }
     finally { setChecking(false); }
   }
   async function connectWallet() {
     setMessage("");
-    if (!window.ethereum) { setMessage("Install MetaMask or another compatible wallet to continue."); return; }
-    try {
-      const provider = new BrowserProvider(window.ethereum as never), accounts = await provider.send("eth_requestAccounts", []);
-      await ensureAmoy(provider);
-      if (Array.isArray(accounts) && accounts[0]) setWallet(accounts[0] as string);
-      await refreshSale();
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Wallet connection was not completed."); }
+    await open({ view: "Connect" });
   }
   async function buyTokens(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setMessage(""); setTxHash("");
-    if (!window.ethereum) { setMessage("Connect a compatible wallet to purchase RGLM."); return; }
+    if (!isConnected || !walletProvider) { setMessage("Connect a wallet to purchase RGLM."); await connectWallet(); return; }
     if (!saleActive || saleClosed) { setMessage(saleClosed ? "The presale has permanently closed." : "The presale is currently paused. Purchases are not available."); return; }
     if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) { setMessage("Enter a valid POL amount greater than zero."); return; }
     try {
       setLoading(true);
-      const provider = new BrowserProvider(window.ethereum as never); await ensureAmoy(provider);
-      const signer = await provider.getSigner(); setWallet(await signer.getAddress());
+      const provider = new BrowserProvider(walletProvider as any); await ensureAmoy(provider);
+      const signer = await provider.getSigner();
       const contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, signer);
       const tx = await contract.buyTokens({ value: parseEther(amount) });
       setMessage("Transaction submitted. Waiting for confirmation...");
@@ -70,8 +65,8 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
       setMessage(err.shortMessage || err.reason || err.message || "Purchase failed. Please try again.");
     } finally { setLoading(false); refreshSale(); }
   }
-  useEffect(() => { if (open) { setMessage(""); refreshSale(); } }, [open]);
-  if (!open) return null;
+  useEffect(() => { if (isOpen) { setMessage(""); refreshSale(); } }, [isOpen]);
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -90,7 +85,7 @@ export function PresaleModal({ open, onClose }: { open: boolean; onClose: () => 
           <div className="flex items-center justify-between text-sm"><span className="text-slate-400">Estimated RGLM</span><span className="font-bold text-amber-300">{estimatedTokens} RGLM</span></div>
           <button type="submit" disabled={loading || checking || !saleActive || saleClosed} className="w-full py-3 rounded-xl font-display font-bold bg-amber-400 text-slate-950 hover:brightness-105 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">{loading ? "PROCESSING..." : checking ? "CHECKING PRESALE..." : saleClosed ? "PRESALE CLOSED" : !saleActive ? "PRESALE PAUSED" : "BUY RGLM"}</button>
         </form>
-        {!wallet ? <button onClick={connectWallet} className="w-full mt-3 py-3 rounded-xl border border-white/15 text-white hover:bg-white/5 transition font-semibold text-sm cursor-pointer">Connect wallet</button> : <p className="mt-3 text-center text-xs text-slate-400">Connected: {wallet.slice(0, 6)}...{wallet.slice(-4)}</p>}
+        {!isConnected ? <button onClick={connectWallet} className="w-full mt-3 py-3 rounded-xl border border-white/15 text-white hover:bg-white/5 transition font-semibold text-sm cursor-pointer">Connect wallet</button> : <p className="mt-3 text-center text-xs text-slate-400">Connected: {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : "Wallet connected"}</p>}
         {message && <p role="status" className="mt-4 text-sm text-slate-300 break-words">{message}</p>}
         {txHash && <a href={`https://amoy.polygonscan.com/tx/${txHash}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm text-amber-300 hover:text-amber-200">View transaction <ArrowUpRight className="w-4 h-4" /></a>}
         <p className="mt-4 text-[11px] leading-relaxed text-slate-500">Purchases require the presale to be active and sufficient RGLM inventory in the contract. POL network fees apply.</p>
