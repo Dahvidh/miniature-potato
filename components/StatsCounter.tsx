@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
-const stats = [
+const stats: { label: string; target: number; suffix: string; prefix?: string }[] = [
   { label: "Total Supply", target: 100, suffix: "M" },
   { label: "Team Allocation", target: 40, suffix: "%" },
   { label: "Game Store Allocation", target: 40, suffix: "%" },
