@@ -16,7 +16,7 @@ export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void
           transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold tracking-widest uppercase mb-6"
         >
-          <Sparkles className="w-3.5 h-3.5" /> New Chapter in Lunacia
+          <Sparkles className="w-3.5 h-3.5" /> The next era of gaming
         </motion.div>
 
         <motion.h1
@@ -25,7 +25,7 @@ export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-display text-5xl sm:text-7xl md:text-8xl tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-100 to-amber-400 drop-shadow-sm"
         >
-          ATIA&apos;S LEGACY
+          REGALIUM
         </motion.h1>
 
         <motion.p
@@ -34,7 +34,7 @@ export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-4 font-display text-sm sm:text-lg tracking-[0.25em] text-sky-300 uppercase"
         >
-          Explore &bull; Discover &bull; Build &bull; Battle
+          Play &bull; Compete &bull; Earn &bull; Own
         </motion.p>
 
         <motion.p
@@ -43,8 +43,7 @@ export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-6 max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed"
         >
-          Band together with your Axies to restore the sacred flames of Lunacia, uncover ancient
-          relics, and forge your own legend across a living digital universe.
+          Enter a player-powered gaming ecosystem where skill, competition and digital ownership come together. RGLM connects games, rewards and the Regalium economy.
         </motion.p>
 
         <motion.div
@@ -57,14 +56,14 @@ export function HeroAtiasLegacy({ onOpenRegister }: { onOpenRegister: () => void
             onClick={onOpenRegister}
             className="px-8 py-4 rounded-2xl font-display text-base tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_5px_0_#b45309] hover:brightness-105 active:translate-y-0.5 transition cursor-pointer"
           >
-            PRE-REGISTER NOW
+            BUY RGLM
           </button>
 
           <a
             href="#trailer"
             className="px-7 py-4 rounded-2xl font-display text-base tracking-wide bg-white/10 hover:bg-white/15 border border-white/15 text-white flex items-center gap-2.5 transition"
           >
-            <Play className="w-4 h-4 fill-current" /> WATCH TRAILER
+            <Play className="w-4 h-4 fill-current" /> EXPLORE REGALIUM
           </a>
         </motion.div>
       </div>

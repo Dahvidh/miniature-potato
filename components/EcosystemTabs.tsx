@@ -9,31 +9,31 @@ const pillars = [
     id: "play",
     label: "Play",
     icon: Swords,
-    title: "Battle Across Multiple Genres",
+    title: "Play Games Built Around Skill",
     description:
-      "Compete in tactical card duels in Origins, explore 3D dungeons in Atia's Legacy, or build thriving settlements in Homeland.",
+      "Enter the Regalium gaming ecosystem, compete in challenging game modes and build your reputation through play.",
     accent: "from-sky-400 to-blue-600",
-    badge: "3+ Live & Upcoming Games",
+    badge: "Regalium Game Ecosystem",
   },
   {
-    id: "collect",
-    label: "Collect",
+    id: "earn",
+    label: "Earn",
     icon: Gem,
-    title: "Millions of Unique Genetic Combinations",
+    title: "Rewards With Real Utility",
     description:
-      "Every Axie has distinct body parts, classes, and mystic traits. Breed, evolve, and curate your dream squad.",
+      "RGLM is designed to support player rewards and in-game utility, connecting gameplay achievements with a blockchain-based token economy.",
     accent: "from-amber-400 to-orange-600",
-    badge: "9 Classes • 500+ Parts",
+    badge: "RGLM Utility Token",
   },
   {
     id: "own",
     label: "Own",
     icon: ShieldCheck,
-    title: "True Digital Ownership on Ronin",
+    title: "Built on Polygon",
     description:
-      "Your Axies, land plots, and items live directly in your Ronin wallet—trade freely on App.Axie or govern the treasury with AXS.",
+      "RGLM is an ERC-20 token on Polygon. Connect a compatible wallet to interact with the token and presale directly on-chain.",
     accent: "from-emerald-400 to-teal-600",
-    badge: "Powered by Ronin",
+    badge: "Polygon Network",
   },
 ];
 
@@ -45,8 +45,8 @@ export function EcosystemTabs() {
     <section id="ecosystem" className="py-24 px-4 bg-[#0D1724] border-y border-white/5">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="font-display text-3xl sm:text-5xl">Our Ecosystem</h2>
-          <p className="mt-3 text-slate-400">One universe, three ways to experience Lunacia.</p>
+          <h2 className="font-display text-3xl sm:text-5xl">The Regalium Ecosystem</h2>
+          <p className="mt-3 text-slate-400">One token. A growing world of player experiences.</p>
         </div>
 
         <div className="flex justify-center gap-3 mb-10">

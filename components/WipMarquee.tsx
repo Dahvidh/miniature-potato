@@ -1,17 +1,17 @@
 "use client";
 
 const artCardsRow1 = [
-  { title: "Atia's Shrine Concept", tag: "Environment", color: "from-sky-500/30 to-indigo-600/30" },
-  { title: "Beast Class 3D Rig", tag: "Character", color: "from-amber-500/30 to-orange-600/30" },
-  { title: "Lunacia World Map", tag: "Worldbuilding", color: "from-emerald-500/30 to-teal-600/30" },
-  { title: "Chimera Boss Encounter", tag: "Combat", color: "from-rose-500/30 to-purple-600/30" },
+  { title: "Regalium Arena", tag: "Gaming", color: "from-sky-500/30 to-indigo-600/30" },
+  { title: "RGLM Player Rewards", tag: "Rewards", color: "from-amber-500/30 to-orange-600/30" },
+  { title: "Competitive Game Modes", tag: "Gameplay", color: "from-emerald-500/30 to-teal-600/30" },
+  { title: "A Connected Game Economy", tag: "Ecosystem", color: "from-rose-500/30 to-purple-600/30" },
 ];
 
 const artCardsRow2 = [
-  { title: "Aquatic Relic Weapons", tag: "Gear", color: "from-cyan-500/30 to-blue-600/30" },
-  { title: "Homeland Village Hub", tag: "Social", color: "from-lime-500/30 to-emerald-600/30" },
-  { title: "Plant Guardian VFX", tag: "Animation", color: "from-green-500/30 to-teal-700/30" },
-  { title: "Mystic Axie Shaders", tag: "Tech Art", color: "from-fuchsia-500/30 to-indigo-600/30" },
+  { title: "100 Million Fixed Supply", tag: "Tokenomics", color: "from-cyan-500/30 to-blue-600/30" },
+  { title: "Polygon Network", tag: "Blockchain", color: "from-lime-500/30 to-emerald-600/30" },
+  { title: "Community Participation", tag: "Community", color: "from-green-500/30 to-teal-700/30" },
+  { title: "Digital Asset Utility", tag: "Utility", color: "from-fuchsia-500/30 to-indigo-600/30" },
 ];
 
 export function WipMarquee() {
@@ -19,9 +19,9 @@ export function WipMarquee() {
     <section id="lore" className="py-20 overflow-hidden border-y border-white/5 bg-[#091019]">
       <div className="max-w-7xl mx-auto px-4 mb-10 text-center">
         <span className="text-xs font-bold uppercase tracking-widest text-sky-400">
-          Behind the Scenes
+          The Regalium Ecosystem
         </span>
-        <h2 className="font-display text-3xl sm:text-5xl mt-2">In the works...</h2>
+        <h2 className="font-display text-3xl sm:text-5xl mt-2">Built for players...</h2>
       </div>
 
       <div className="mb-5 overflow-hidden">

@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
-const stats = [
-  { label: "Total Axies", target: 11900000, suffix: "+" },
-  { label: "Total Owners", target: 2800000, suffix: "+" },
-  { label: "Total Sales", target: 4250000000, prefix: "$", suffix: "+" },
-  { label: "Total Transactions", target: 23400000, suffix: "+" },
+const stats: { label: string; target: number; suffix: string; prefix?: string }[] = [
+  { label: "Total Supply", target: 100, suffix: "M" },
+  { label: "Team Allocation", target: 40, suffix: "%" },
+  { label: "Game Store Allocation", target: 40, suffix: "%" },
+  { label: "Presale Allocation", target: 20, suffix: "%" },
 ];
 
 function AnimatedNumber({ target, prefix = "", suffix = "" }: { target: number; prefix?: string; suffix?: string }) {
@@ -52,11 +52,10 @@ export function StatsCounter() {
     <section id="stats" className="py-24 px-4 max-w-7xl mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <h2 className="font-display text-3xl sm:text-5xl text-white">
-          What&apos;s Axie Infinity?
+          The RGLM Token
         </h2>
         <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
-          Axie Infinity is a digital nation where players battle, raise, and trade fantasy
-          creatures called Axies—powered by true player ownership on the Ronin network.
+          RGLM is the utility token powering the Regalium gaming ecosystem, with a fixed supply of 100 million tokens on Polygon.
         </p>
       </div>
 

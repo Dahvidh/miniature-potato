@@ -6,21 +6,21 @@ import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
 import { WipMarquee } from "@/components/WipMarquee";
 import { StatsCounter } from "@/components/StatsCounter";
 import { EcosystemTabs } from "@/components/EcosystemTabs";
-import { TrailerSection, PreRegisterModal, Footer } from "@/components/TrailerAndFooter";
+import { TrailerSection, Footer } from "@/components/TrailerAndFooter";
+import { PresaleModal } from "@/components/PresaleModal";
 
 export default function HomePage() {
-  const [registerOpen, setRegisterOpen] = useState(false);
-
+  const [presaleOpen, setPresaleOpen] = useState(false);
   return (
     <main className="min-h-screen">
-      <Navbar onOpenRegister={() => setRegisterOpen(true)} />
-      <HeroAtiasLegacy onOpenRegister={() => setRegisterOpen(true)} />
+      <Navbar onOpenRegister={() => setPresaleOpen(true)} />
+      <HeroAtiasLegacy onOpenRegister={() => setPresaleOpen(true)} />
       <WipMarquee />
       <StatsCounter />
       <EcosystemTabs />
       <TrailerSection />
       <Footer />
-      <PreRegisterModal open={registerOpen} onClose={() => setRegisterOpen(false)} />
+      <PresaleModal open={presaleOpen} onClose={() => setPresaleOpen(false)} />
     </main>
   );
 }

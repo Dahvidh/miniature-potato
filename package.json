@@ -1,5 +1,5 @@
 {
-  "name": "axie-clone",
+  "name": "regalium-token",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "ethers": "^6.13.4",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.475.0",
     "next": "^15.1.0",
