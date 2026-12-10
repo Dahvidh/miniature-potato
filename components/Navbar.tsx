@@ -131,7 +131,7 @@ export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
           onClick={connectWallet} disabled={connecting}
           className="px-5 py-2.5 rounded-xl font-display text-sm tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_4px_0_#b45309] active:translate-y-0.5 hover:brightness-105 transition cursor-pointer"
         >
-          Connect wallet
+          {connecting ? "Connecting..." : wallet ? `${wallet.slice(0, 6)}…${wallet.slice(-4)}` : "Connect wallet"}
         </button>
       </nav>
     </header>
