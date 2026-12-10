@@ -1,0 +1,13 @@
+<svg viewBox="0 0 287 197" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Regalium gamepad emblem">
+<g fill="none" stroke="#8d8d8d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M85 29c-13 0-23 8-29 20-8 15-10 32-12 53-2 17 5 30 17 31 13 1 24-10 34-27l10-18c5-8 12-12 22-12h39c10 0 17 4 22 12l10 18c10 17 21 28 34 27 12-1 19-14 17-31-2-21-4-38-12-53-6-12-16-20-29-20-9 0-15 5-18 14"/>
+<path d="M85 29c-9 0-15 5-18 14"/>
+</g>
+<g fill="#929292">
+<rect x="110" y="30" width="15" height="39" rx="8"/><rect x="132" y="28" width="17" height="43" rx="9"/><rect x="156" y="28" width="17" height="43" rx="9"/><rect x="180" y="30" width="15" height="39" rx="8"/>
+<rect x="70" y="74" width="29" height="10" rx="2"/><rect x="79.5" y="64" width="10" height="30" rx="2"/>
+<circle cx="207" cy="70" r="5.5"/><circle cx="226" cy="80" r="5.5"/><circle cx="207" cy="91" r="5.5"/><circle cx="188" cy="80" r="5.5"/>
+<path d="M112 109h64c-3 24-16 43-32 51-16-8-29-27-32-51Z"/>
+<path d="M135 83h32l19 22h-24l-13 17 3-17h-17c-7 0-12-5-12-11s5-11 12-11Z"/>
+<path d="M129 157h29v18h-29z"/><path d="M110 175h67v22h-67z"/>
+</g></svg>
