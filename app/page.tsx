@@ -3,7 +3,8 @@ import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
 import { WipMarquee } from "@/components/WipMarquee";
 import { StatsCounter } from "@/components/StatsCounter";
 import { EcosystemTabs } from "@/components/EcosystemTabs";
-import { TrailerSection, Footer } from "@/components/TrailerAndFooter";
+import { TrailerSection } from "@/components/TrailerSection";
+import { Footer } from "@/components/Footer";
 import { PresaleProvider } from "@/components/PresaleProvider";
 
 export default function HomePage() {
