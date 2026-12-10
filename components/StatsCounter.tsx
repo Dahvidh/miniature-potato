@@ -52,7 +52,7 @@ export function StatsCounter() {
     <section id="stats" className="py-24 px-4 max-w-7xl mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-14">
         <h2 className="font-display text-3xl sm:text-5xl text-white">
-          What&apos;s Axie Infinity?
+          The RGLM Token
         </h2>
         <p className="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
           RGLM is the utility token powering the Regalium gaming ecosystem, with a fixed supply of 100 million tokens on Polygon.
