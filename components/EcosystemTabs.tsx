@@ -16,8 +16,8 @@ const pillars = [
     badge: "Regalium Game Ecosystem",
   },
   {
-    id: "collect",
-    label: "Collect",
+    id: "earn",
+    label: "Earn",
     icon: Gem,
     title: "Rewards With Real Utility",
     description:
