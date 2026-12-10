@@ -9,9 +9,9 @@ declare global { interface Window { ethereum?: { request: (args: { method: strin
 
 const gamesMenu = {
   skyMavis: [
-    { name: "Regalium Arena", tag: "NEW", desc: "Skill-based gaming and player rewards" },
-    { name: "Regalium: Devil's Trial", tag: "LIVE", desc: "A challenging platform game" },
-    { name: "RGLM Game Store", tag: "LIVE", desc: "Games across the Regalium ecosystem" },
+    { name: "Regalium Arena", tag: "GAME", desc: "Skill-based gaming and player rewards" },
+    { name: "Regalium: Devil's Trial", tag: "BETA", desc: "A challenging platform game" },
+    { name: "RGLM Game Store", tag: "SOON", desc: "Games across the Regalium ecosystem" },
   ],
   thirdParty: [
     { name: "RGLM Token", desc: "The utility token powering Regalium" },
