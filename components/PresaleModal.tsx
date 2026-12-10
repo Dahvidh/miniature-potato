@@ -5,7 +5,7 @@ import { BrowserProvider, Contract, parseEther } from "ethers";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
 
 const PRESALE_ADDRESS = "0xfe192ee4ace2d9848adb7f2aad874619ba410492";
-const AMOY_CHAIN_ID = 80002n;
+const AMOY_CHAIN_ID = BigInt(80002);
 const PRESALE_ABI = ["function buyTokens() external payable", "function saleActive() view returns (bool)", "function saleClosed() view returns (bool)", "function rate() view returns (uint256)"];
 
 declare global { interface Window { ethereum?: { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> } } }
