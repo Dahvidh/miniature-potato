@@ -28,7 +28,7 @@ export function Navbar({ onOpenRegister }: { onOpenRegister: () => void }) {
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <span className="font-display text-xl tracking-wide text-white">
-            AXIE <span className="text-sky-400">INFINITY</span>
+            Regalium <span className="text-sky-400">Tokens</span>
           </span>
         </a>
 
