@@ -6,7 +6,7 @@ import { Swords, Gem, ShieldCheck } from "lucide-react";
 const pillars = [
   { id: "play", label: "Play", icon: Swords, title: "Play Games Built Around Skill", description: "Enter the Regalium gaming ecosystem, compete in challenging game modes and build your reputation through play.", accent: "play", badge: "Regalium Game Ecosystem" },
   { id: "earn", label: "Earn", icon: Gem, title: "Rewards With Real Utility", description: "RGLM is designed to support player rewards and in-game utility, connecting gameplay achievements with a blockchain-based token economy.", accent: "earn", badge: "RGLM Utility Token" },
-  { id: "own", label: "Own", icon: ShieldCheck, title: "Built on Polygon", description: "RGLM is an ERC-20 token on Polygon. Connect a compatible wallet to interact with the token and presale directly on-chain.", accent: "own", badge: "Polygon Network" },
+  { id: "own", label: "Own", icon: ShieldCheck, title: "Built on Polygon", description: "RGLM is an ERC-20 token on Polygon that you can own and hold in your compatible wallet. You remain in control of your tokens and can withdraw or transfer them to another wallet whenever you choose. Connect your wallet to interact with RGLM and the presale directly on-chain.", accent: "own", badge: "Polygon Network" },
 ];
 
 export function EcosystemTabs() {
