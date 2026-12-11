@@ -18,7 +18,7 @@ export function Footer() {
           </ul></div>
         </div>
         <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} Regalium. All rights reserved.</p><p>RGLM — The utility token powering the Regalium gaming ecosystem.</p>
+          <p>&copy; {new Date().getFullYear()} Regalium. All rights reserved.</p>
         </div>
       </div>
     </footer>
