@@ -33,6 +33,7 @@ export function EcosystemTabs() {
         <div key={active.id} className="regalium-ecosystem-panel grid md:grid-cols-2 gap-8 items-center rounded-3xl bg-[#132236] border border-white/10 p-8 sm:p-12">
           <div className="regalium-panel-copy">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-amber-300 mb-4">{active.badge}</span>
+            {active.id === "play" && <span className="ml-2 inline-flex items-center rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-300">Coming Soon</span>}
             <h3 className="font-display text-2xl sm:text-4xl text-white">{active.title}</h3>
             <p className="mt-4 text-slate-300 leading-relaxed text-base sm:text-lg">{active.description}</p>
           </div>
