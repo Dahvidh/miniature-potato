@@ -2,12 +2,6 @@
   "name": "regalium-token-portal",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "lint": "next lint" },
-  "dependencies": { "ethers": "^6.13.5", "framer-motion": "^12.0.0", "lucide-react": "^0.475.0", "next": "^15.1.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "devDependencies": { "@tailwindcss/postcss": "^4.0.0", "@types/node": "^22.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "tailwindcss": "^4.0.0", "typescript": "^5.7.0" }
-  "name": "regalium-token",
-  "version": "0.1.0",
-  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -17,7 +11,7 @@
   "dependencies": {
     "@reown/appkit": "^2.0.0",
     "@reown/appkit-adapter-ethers": "^2.0.0",
-    "ethers": "^6.13.4",
+    "ethers": "^6.13.5",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.475.0",
     "next": "^15.1.0",
