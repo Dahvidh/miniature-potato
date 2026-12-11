@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play, X, CheckCircle2 } from "lucide-react";
+import { Instagram, Youtube, Send, MessageCircle, X, CheckCircle2 } from "lucide-react";
 
 export function TrailerSection() {
   const [playing, setPlaying] = useState(false);
@@ -13,21 +13,24 @@ export function TrailerSection() {
         <p className="mt-3 text-slate-300 max-w-xl mx-auto">
           Follow the journey as Regalium expands its games, token utility and player community.
         </p>
-        <div className="mt-8 relative aspect-video max-w-4xl mx-auto rounded-2xl overflow-hidden bg-slate-950 border border-white/15 flex items-center justify-center">
-          {!playing ? (
-            <button onClick={() => setPlaying(true)} className="group flex flex-col items-center gap-3 cursor-pointer">
-              <div className="w-20 h-20 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-2xl group-hover:scale-110 transition">
-                <Play className="w-8 h-8 fill-current ml-1" />
+        <div className="mt-8 max-w-4xl mx-auto rounded-2xl border border-white/15 bg-slate-950/70 px-6 py-9 sm:px-10">
+          <p className="text-xs font-semibold tracking-[0.28em] uppercase text-amber-300 mb-7">Find us across the community</p>
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+            {[
+              { name: "X", Icon: X },
+              { name: "Telegram", Icon: Send },
+              { name: "Discord", Icon: MessageCircle },
+              { name: "Instagram", Icon: Instagram },
+              { name: "YouTube", Icon: Youtube },
+            ].map(({ name, Icon }) => (
+              <div key={name} className="flex flex-col items-center gap-3 text-slate-300">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-white/15 bg-white/[0.04] flex items-center justify-center text-amber-300">
+                  <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.7} />
+                </div>
+                <span className="text-xs tracking-wide">{name}</span>
               </div>
-              <span className="font-display text-sm tracking-wider uppercase text-amber-300">Explore the ecosystem</span>
-            </button>
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-slate-300">
-              <p className="font-display text-lg text-white mb-2">Regalium — Play. Compete. Earn.</p>
-              <p className="text-sm max-w-md">Replace this block with your local &lt;video&gt; file or YouTube embed URL.</p>
-              <button onClick={() => setPlaying(false)} className="mt-4 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold uppercase tracking-wider cursor-pointer">Close Preview</button>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </div>
     </section>
