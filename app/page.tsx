@@ -1,4 +1,24 @@
-"use client";
-import {WalletProvider} from "@/components/WalletProvider";
-import RegaliumHome from "@/components/RegaliumHome";
-export default function HomePage(){return <WalletProvider><RegaliumHome/></WalletProvider>}
+import { Navbar } from "@/components/Navbar";
+import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
+import { WipMarquee } from "@/components/WipMarquee";
+import { StatsCounter } from "@/components/StatsCounter";
+import { EcosystemTabs } from "@/components/EcosystemTabs";
+import { TrailerSection } from "@/components/TrailerSection";
+import { Footer } from "@/components/Footer";
+import { PresaleProvider } from "@/components/PresaleProvider";
+
+export default function HomePage() {
+  return (
+    <PresaleProvider>
+      <main className="min-h-screen">
+        <Navbar />
+        <HeroAtiasLegacy />
+        <WipMarquee />
+        <StatsCounter />
+        <EcosystemTabs />
+        <TrailerSection />
+        <Footer />
+      </main>
+    </PresaleProvider>
+  );
+}

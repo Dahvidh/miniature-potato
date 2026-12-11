@@ -1,0 +1,29 @@
+import { createAppKit } from "@reown/appkit/react";
+import { ethersAdapter, networks, projectId } from "@/config/reown";
+
+const metadata = {
+  name: "Regalium",
+  description: "The player-powered gaming ecosystem, connected by RGLM.",
+  url: typeof window !== "undefined" ? window.location.origin : "https://localhost",
+  icons: [],
+};
+
+// This module is imported only by wallet/presale UI chunks, not by the
+// initial page bundle. Module caching guarantees one AppKit instance.
+export const appKit = createAppKit({
+  adapters: [ethersAdapter],
+  projectId,
+  networks,
+  defaultNetwork: networks[0],
+  metadata,
+  features: {
+    analytics: false,
+    email: false,
+    socials: false,
+  },
+  themeMode: "dark",
+  themeVariables: {
+    "--w3m-accent": "#fbbf24",
+    "--w3m-border-radius-master": "2px",
+  },
+});
