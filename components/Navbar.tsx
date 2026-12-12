@@ -11,7 +11,7 @@ const gamesMenu = {
   skyMavis: [
     { name: "Regalium Arena", tag: "GAME", desc: "Skill-based gaming and player rewards" },
     { name: "Regalium: Devil's Trial", tag: "BETA", desc: "A challenging platform game" },
-    { name: "RGLM Game Store", tag: "SOON", desc: "Games across the Regalium ecosystem" },
+    { name: "RGLM Game Store", tag: "SOON", desc: "Games across the Regalium Tokens ecosystem" },
   ],
   thirdParty: [
     { name: "RGLM Token", desc: "The utility token powering Regalium Tokens" },
