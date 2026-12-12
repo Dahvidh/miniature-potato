@@ -40,7 +40,9 @@ export function EcosystemTabs() {
           <div className={`regalium-scene regalium-scene-${active.accent}`} aria-label={`${active.label} visual`} role="img">
             <div className="regalium-scene-orbit regalium-scene-orbit-one" />
             <div className="regalium-scene-orbit regalium-scene-orbit-two" />
-            <div className="regalium-scene-core"><span>R</span></div>
+            <div className="regalium-scene-core">
+              <img src="/regalium-mark.png" alt="" width="512" height="512" className="w-20 h-20 object-contain drop-shadow-[0_0_20px_rgba(245,190,91,0.28)]" />
+            </div>
             <div className="regalium-scene-shard regalium-scene-shard-one" />
             <div className="regalium-scene-shard regalium-scene-shard-two" />
             <div className="regalium-scene-caption">{active.label} / REGALIUM</div>
