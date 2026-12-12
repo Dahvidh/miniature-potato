@@ -30,7 +30,7 @@ export function Navbar() {
       <nav className="max-w-7xl mx-auto flex items-center justify-between rounded-2xl bg-[#0F1B2B]/85 backdrop-blur-md border border-white/10 px-5 py-3 shadow-2xl">
         <a href="/" className="flex items-center gap-2.5 group" aria-label="Regalium Tokens home">
           <img src="/regalium-logo.svg" alt="Regalium Tokens" width="40" height="40" className="w-10 h-10 object-contain transition group-hover:scale-105" />
-          <span className="font-display text-xl tracking-wide text-white">Regalium Tokens <span className="text-sky-400">RGLM</span></span>
+          <span className="font-display text-xl tracking-wide text-white">Regalium Tokens </span>
         </a>
 
         <div className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200">
@@ -42,7 +42,7 @@ export function Navbar() {
               <div className="absolute left-0 top-full pt-2 w-[520px]">
                 <div className="grid grid-cols-2 gap-4 p-5 rounded-2xl bg-[#122033] border border-white/15 shadow-2xl">
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-sky-400 font-bold mb-3 flex items-center gap-1.5"><Gamepad2 className="w-3.5 h-3.5" /> Regalium Tokens Games</p>
+                    <p className="text-xs uppercase tracking-wider text-sky-400 font-bold mb-3 flex items-center gap-1.5"><Gamepad2 className="w-3.5 h-3.5" />Games that support Regalium Tokens</p>
                     <div className="space-y-2.5">
                       {gamesMenu.skyMavis.map((item) => <a key={item.name} href="#ecosystem" className="block p-2.5 rounded-xl hover:bg-white/5 transition">
                         <div className="flex items-center gap-2"><span className="font-bold text-white text-sm">{item.name}</span><span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">{item.tag}</span></div>
