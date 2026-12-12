@@ -10,6 +10,10 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "
 export const metadata: Metadata = {
   title: "Regalium — Play. Compete. Earn. Own.",
   description: "Discover Regalium, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/regalium-mark.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
