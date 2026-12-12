@@ -24,7 +24,6 @@ export function InitialRegaliumLoader() {
       window.addEventListener("load", finish, { once: true });
     }
 
-    // A broken or stalled external resource must never trap visitors on the loader.
     const failsafe = setTimeout(finish, 12000);
 
     return () => {
@@ -54,7 +53,7 @@ function RegaliumLoaderScreen() {
           <span className="regalium-loader-orbit regalium-loader-orbit-two" />
           <span className="regalium-loader-sweep" />
           <div className="regalium-loader-mark">
-            <img src="/regalium-gamepad.svg" alt="" width="287" height="197" />
+            <img src="/regalium-mark.png" alt="Regalium" width="512" height="512" />
           </div>
           <span className="regalium-loader-rune">RGLM</span>
         </div>
