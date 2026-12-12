@@ -29,7 +29,7 @@ export default function WhitepaperPage() {
       </header>
       <article className="max-w-4xl mx-auto px-5 py-16 sm:py-24">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">RGLM · Project Whitepaper</p>
-        <h1 className="mt-4 font-display text-4xl sm:text-6xl">The Regalium Tokens</h1>
+        <h1 className="mt-4 font-display text-4xl sm:text-6xl">Regalium Tokens: The RGLM Whitepaper</h1>
         <p className="mt-6 text-lg leading-8 text-slate-300">Regalium Tokens is a player-powered gaming ecosystem. RGLM is designed as its utility token, connecting supported game experiences, player incentives and the ecosystem economy.</p>
         <p className="mt-4 text-sm text-slate-500">Version 1.0 · December 2026 · This document describes the current project design and testnet deployment, not a promise of future returns.</p>
 
@@ -41,14 +41,14 @@ export default function WhitepaperPage() {
 
         <div className="mt-14 space-y-10">
           <Section id="overview" title="1. Project Overview">
-            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The project direction is to make RGLM useful across supported Regalium experiences rather than position it as a token with no product context.</p>
+            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The project direction is to make RGLM useful across supported Regalium Tokens experiences rather than position it as a token with no product context.</p>
             <p>Game features, integrations and reward mechanics may evolve as the ecosystem is developed. A feature should be considered live only when it is available in the product and its operation is documented.</p>
           </Section>
           <Section id="utility" title="2. RGLM Utility">
             <ul className="list-disc pl-6 space-y-2">
-              <li>In-game utility in supported Regalium experiences.</li>
+              <li>In-game utility in supported Regalium Tokens experiences.</li>
               <li>Player reward and incentive mechanisms where enabled by the relevant game and reward rules.</li>
-              <li>Participation in supported ecosystem features and the Regalium game store as those features become available.</li>
+              <li>Participation in supported ecosystem features and the Regalium Tokens game store as those features become available.</li>
             </ul>
             <p>Utility is dependent on actual product implementation. Holding RGLM does not by itself guarantee rewards, income, governance rights, or access to every game.</p>
           </Section>
