@@ -20,7 +20,10 @@ export default function WhitepaperPage() {
     <main className="min-h-screen bg-[#0B131E] text-white">
       <header className="border-b border-white/10 px-5 py-5">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-display text-xl">Regalium <span className="text-amber-300">RGLM</span></Link>
+          <Link href="/" className="inline-flex items-center gap-2 font-display text-xl" aria-label="Regalium home">
+            <img src="/regalium-mark.png" alt="" width="36" height="36" className="w-9 h-9 object-contain" />
+            Regalium <span className="text-amber-300">RGLM</span>
+          </Link>
           <Link href="/" className="text-sm text-slate-300 hover:text-amber-300">Back to Regalium</Link>
         </div>
       </header>
