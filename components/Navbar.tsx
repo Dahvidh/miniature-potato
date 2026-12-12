@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useOpenPresale } from "@/components/PresaleProvider";
 import dynamic from "next/dynamic";
-import { ChevronDown, Sparkles, Gamepad2, Compass } from "lucide-react";
+import { ChevronDown, Gamepad2, Compass } from "lucide-react";
 
 const WalletConnectControl = dynamic(() => import("@/components/WalletConnectControl").then((mod) => mod.WalletConnectControl), { ssr: false });
 
@@ -28,10 +28,8 @@ export function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 py-3">
       <nav className="max-w-7xl mx-auto flex items-center justify-between rounded-2xl bg-[#0F1B2B]/85 backdrop-blur-md border border-white/10 px-5 py-3 shadow-2xl">
-        <a href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
+        <a href="/" className="flex items-center gap-2.5 group" aria-label="Regalium home">
+          <img src="/regalium-mark.png" alt="Regalium" width="40" height="40" className="w-10 h-10 object-contain transition group-hover:scale-105" />
           <span className="font-display text-xl tracking-wide text-white">Regalium <span className="text-sky-400">RGLM</span></span>
         </a>
 
