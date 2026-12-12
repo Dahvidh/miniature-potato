@@ -29,7 +29,7 @@ export function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50 px-4 py-3">
       <nav className="max-w-7xl mx-auto flex items-center justify-between rounded-2xl bg-[#0F1B2B]/85 backdrop-blur-md border border-white/10 px-5 py-3 shadow-2xl">
         <a href="/" className="flex items-center gap-2.5 group" aria-label="Regalium home">
-          <img src="/regalium-mark.svg" alt="Regalium" width="40" height="40" className="w-10 h-10 object-contain transition group-hover:scale-105" />
+          <img src="/regalium-logo.svg" alt="Regalium" width="40" height="40" className="w-10 h-10 object-contain transition group-hover:scale-105" />
           <span className="font-display text-xl tracking-wide text-white">Regalium <span className="text-sky-400">RGLM</span></span>
         </a>
 
