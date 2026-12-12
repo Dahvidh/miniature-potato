@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Regalium — Play. Compete. Earn. Own.",
   description: "Discover Regalium, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/regalium-logo.svg", type: "image/svg+xml" }],
   },
 };
 
