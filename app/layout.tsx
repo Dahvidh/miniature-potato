@@ -8,8 +8,8 @@ const fredoka = Fredoka({ subsets: ["latin"], weight: ["600", "700"], variable: 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Regalium — Play. Compete. Earn. Own.",
-  description: "Discover Regalium, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
+  title: "Regalium Tokens — Play. Compete. Earn. Own.",
+  description: "Discover Regalium Tokens, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
   icons: {
     icon: [{ url: "/regalium-logo.svg", type: "image/svg+xml" }],
   },
