@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {motion} from "framer-motion";
-import {ChevronDown,Gamepad2,Coins,ShieldCheck,ArrowUpRight,Menu,X,Play} from "lucide-react";
+import {ChevronDown,Gamepad2,Coins,ShieldCheck,ArrowUpRight,Menu,X,Play,Crown} from "lucide-react";
 import {useWallet} from "./WalletProvider";
 import {PresaleModal} from "./PresaleModal";
 const sections=[{title:"Play",tag:"Gaming utility",copy:"Discover competitive experiences and games designed to make RGLM a meaningful part of the player journey.",icon:Gamepad2},{title:"Earn",tag:"Player participation",copy:"RGLM can power eligible game rewards, tournament incentives and ecosystem activities, subject to each game's published rules.",icon:Coins},{title:"Own",tag:"On-chain ownership",copy:"RGLM is an ERC-20 token on Polygon. Hold your assets in a compatible wallet and interact directly with supported experiences.",icon:ShieldCheck}];
