@@ -7,7 +7,7 @@ export function RegaliumLoader() {
       <div className="regalium-loader-stars" aria-hidden="true" />
       <div className="relative flex flex-col items-center">
         <div className="regalium-loader-mark">
-          <img src="/regalium-gamepad.svg" alt="" width="287" height="197" />
+          <img src="/regalium-mark.png" alt="Regalium" width="512" height="512" />
         </div>
         <div className="regalium-loader-track" aria-hidden="true"><span /></div>
         <p className="mt-7 font-display text-xs font-semibold uppercase tracking-[0.42em] text-white/75">Entering Regalium</p>
