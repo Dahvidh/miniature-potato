@@ -53,7 +53,7 @@ function RegaliumLoaderScreen() {
           <span className="regalium-loader-orbit regalium-loader-orbit-two" />
           <span className="regalium-loader-sweep" />
           <div className="regalium-loader-mark">
-            <img src="/regalium-mark.png" alt="Regalium" width="512" height="512" />
+            <img src="/regalium-mark.svg" alt="Regalium" width="512" height="512" />
           </div>
           <span className="regalium-loader-rune">RGLM</span>
         </div>
