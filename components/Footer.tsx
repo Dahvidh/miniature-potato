@@ -6,7 +6,7 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <a href="/" className="inline-flex items-center gap-3 mb-4" aria-label="Regalium home">
-              <img src="/regalium-mark.png" alt="Regalium" width="48" height="48" className="w-12 h-12 object-contain" />
+              <img src="/regalium-mark.svg" alt="Regalium" width="48" height="48" className="w-12 h-12 object-contain" />
               <span className="font-display text-white text-base">Regalium</span>
             </a>
             <p className="text-xs leading-relaxed text-slate-400">A gaming ecosystem powered by RGLM.</p>
