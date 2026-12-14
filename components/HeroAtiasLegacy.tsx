@@ -18,7 +18,7 @@ export function HeroAtiasLegacy() {
             GAMES.<br /><span className="text-amber-300">PLAYERS.</span><br />ONE TOKEN.
           </h1>
           <p className="hero-enter hero-enter-2 mt-8 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Regalium is building a home for competitive games. RGLM is the token being built into that ecosystem, with planned uses in supported games, digital goods and eligible player rewards.
+            The team behind Regalium Tokens aims to build a profitable ecosystem for competitive games and the global gaming community, with plans to bring RGLM into supported games as a gameplay reward.
           </p>
           <p className="hero-enter hero-enter-2 mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
             The games and reward features are still in development. The token is currently deployed on Polygon Amoy testnet.
