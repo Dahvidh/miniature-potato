@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     question: "How do I hold RGLM?",
-    answer: "You need a compatible crypto wallet. Add the Polygon Amoy network and use the token contract address published on this website to view the testnet token. Always check the network and address before making a transaction."
+    answer: "You need a decentralized cryptocurrency wallet. Use the token contract address published on this website to view the token. Always check the network and address before making a transaction."
   },
   {
     question: "Can I send RGLM to another wallet?",
