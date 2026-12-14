@@ -5,7 +5,7 @@ import { Swords, Gem, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 const pillars = [
   { id: "play", label: "Games", icon: Swords, title: "Games are the starting point.", description: "The team behind Regalium Tokens is looking to partner with game studios to develop games built around skill, competition and player progression. RGLM is intended to connect these experiences as they become available.", note: "Regalium is seeking game studio partners. Releases will be announced as projects are confirmed." },
-  { id: "earn", label: "Rewards", icon: Gem, title: "A role in player rewards.", description: "The plan is for RGLM to support eligible gameplay rewards, tournament incentives and other in-game features. What players can earn or use will depend on each game's rules.", note: "Rewards are planned, not currently guaranteed or available." },
+  { id: "earn", label: "Rewards", icon: Gem, title: "A role in player rewards.", description: "The plan is for RGLM to become the first withdrawable gameplay rewards token and a tournament incentive. What players can earn or use will depend on each game's rules.", note: "Rewards are planned, not currently guaranteed or available." },
   { id: "own", label: "Your wallet", icon: ShieldCheck, title: "You hold the token.", description: "RGLM is an ERC-20 token on Polygon. It can be held in a compatible wallet and transferred between compatible addresses, subject to the token contract and network.", note: "The current contract is deployed on Polygon Amoy testnet, not Polygon mainnet." },
 ];
 
