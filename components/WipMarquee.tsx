@@ -11,8 +11,8 @@ export function WipMarquee() {
         <div className="max-w-xl">
           <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> RGLM, IN PLAIN TERMS</p>
           <h2 className="font-display text-5xl font-semibold leading-[.96] tracking-[-.065em] text-white sm:text-7xl">So, what does the token actually do?</h2>
-          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-300">RGLM is being made for the Regalium gaming ecosystem. The idea is simple: one token that can be used across the games and services we build, rather than a different token for every experience.</p>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">Not all of this is live yet. Games, the store and player reward features are being developed.</p>
+          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-300">The team behind Regalium Tokens is working to create new economic opportunities for competitive games and the global gaming community, with RGLM planned for use as gameplay rewards in supported games.</p>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">The games, store and player reward features are still in development.</p>
           <a href="#ecosystem" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-5">See the planned uses <span aria-hidden="true">→</span></a>
         </div>
         <div className="divide-y divide-white/15 border-y border-white/15">
