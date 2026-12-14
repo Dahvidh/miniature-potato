@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Swords, Gem, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 const pillars = [
-  { id: "play", label: "Games", icon: Swords, title: "Games are the starting point.", description: "Regalium is developing games built around skill, competition and player progression. RGLM is intended to connect these experiences as they become available.", note: "Games are in development. Releases will be announced here." },
+  { id: "play", label: "Games", icon: Swords, title: "Games are the starting point.", description: "The team behind Regalium Tokens is looking to partner with game studios to develop games built around skill, competition and player progression. RGLM is intended to connect these experiences as they become available.", note: "Regalium is seeking game studio partners. Releases will be announced as projects are confirmed." },
   { id: "earn", label: "Rewards", icon: Gem, title: "A role in player rewards.", description: "The plan is for RGLM to support eligible gameplay rewards, tournament incentives and other in-game features. What players can earn or use will depend on each game's rules.", note: "Rewards are planned, not currently guaranteed or available." },
   { id: "own", label: "Your wallet", icon: ShieldCheck, title: "You hold the token.", description: "RGLM is an ERC-20 token on Polygon. It can be held in a compatible wallet and transferred between compatible addresses, subject to the token contract and network.", note: "The current contract is deployed on Polygon Amoy testnet, not Polygon mainnet." },
 ];
@@ -17,7 +17,7 @@ export function EcosystemTabs() {
     <section id="ecosystem" className="bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
-          <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> WHERE RGLM FITS</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">One token, built for the games we make.</h2></div>
+          <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> WHERE RGLM FITS</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">One token, connecting games and players.</h2></div>
           <p className="max-w-md text-base leading-relaxed text-slate-400 lg:justify-self-end">Here is what RGLM is being built to do. Some of these features are still in development and are not live yet.</p>
         </div>
         <div className="grid gap-12 lg:grid-cols-[.65fr_1.35fr] lg:gap-24">
