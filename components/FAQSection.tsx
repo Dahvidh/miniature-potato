@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Can I earn RGLM by playing?",
-    answer: "Player rewards are part of the plan, but they are not a guaranteed or currently available source of income. Each game will have its own eligibility requirements and reward rules."
+    answer: "Yes, but they are not a guaranteed source of income. Each game will have its own eligibility requirements and reward rules."
   },
   {
     question: "Which blockchain is RGLM on?",
