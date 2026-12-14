@@ -1,5 +1,5 @@
 const steps = [
-  { number: "01", title: "Get RGLM", detail: "RGLM is a digital token on Polygon. You hold it in a compatible crypto wallet. The current deployment is on the Amoy test network." },
+  { number: "01", title: "Get RGLM", detail: "RGLM is a GameFi, withdrawable gameplay rewards token built on Polygon. You can hold it in a compatible crypto wallet. The current deployment is on the Polygon Amoy test network." },
   { number: "02", title: "Use it in Regalium games", detail: "The plan is to bring RGLM into games and drive widespread adoption globally." },
   { number: "03", title: "Take part", detail: "When supported games launch, RGLM may be used for gameplay incentives, competitions and player rewards. Each game's rules will explain what is available." },
 ];
