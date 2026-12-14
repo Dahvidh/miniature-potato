@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     question: "What can I use RGLM for?",
-    answer: "RGLM is being built for use in supported games and selected gaming features. Planned uses include in-game utility, tournament incentives and eligible player rewards."
+    answer: "RGLM is being built for use in supported games, for in-game utility, tournament incentives and as a withdrawable asset for day-to-day use."
   },
   {
     question: "Can I play RGLM supported games now?",
