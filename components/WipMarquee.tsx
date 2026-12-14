@@ -1,7 +1,7 @@
 const steps = [
   { number: "01", title: "Get RGLM", detail: "RGLM is a GameFi, withdrawable gameplay rewards token built on Polygon. Connect your wallet to buy RGLM. The current deployment is on the Polygon Amoy test network." },
   { number: "02", title: "Earn it in Regalium games", detail: "The plan is to bring RGLM into games and drive widespread adoption globally." },
-  { number: "03", title: "Take part", detail: "When supported games launch, RGLM may be used for gameplay incentives, competitions and player rewards. Each game's rules will explain what is available." },
+  { number: "03", title: "Play Games to earn", detail: "When supported games launch, RGLM may be used for gameplay incentives, competitions and player rewards. Each game's rules will explain what is available." },
 ];
 
 export function WipMarquee() {
