@@ -1,7 +1,7 @@
 const steps = [
   { number: "01", title: "Get RGLM", detail: "RGLM is a digital token on Polygon. You hold it in a compatible crypto wallet. The current deployment is on the Amoy test network." },
   { number: "02", title: "Use it in Regalium games", detail: "The plan is to bring RGLM into supported games and digital goods in the Regalium game store. Those features are still being built." },
-  { number: "03", title: "Take part", detail: "When supported games launch, RGLM may be used for eligible game features, competitions and player rewards. Each game's rules will explain what is available." },
+  { number: "03", title: "Take part", detail: "When supported games launch, RGLM may be used for gameplay incentives, competitions and player rewards. Each game's rules will explain what is available." },
 ];
 
 export function WipMarquee() {
