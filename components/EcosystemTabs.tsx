@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Swords, Gem, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 const pillars = [
-  { id: "play", label: "Play", icon: Swords, title: "Games built around skill.", description: "Regalium's game ecosystem is being developed around competitive play, challenging game modes and player progression.", note: "Game releases are coming soon." },
-  { id: "earn", label: "Earn", icon: Gem, title: "Utility for player activity.", description: "RGLM is designed to support eligible player rewards, tournament incentives and in-game utility, subject to each experience's published rules.", note: "Reward availability depends on each supported game." },
-  { id: "own", label: "Own", icon: ShieldCheck, title: "Your token. Your wallet.", description: "RGLM is an ERC-20 token on Polygon. Hold it in a compatible wallet and transfer it to another wallet whenever you choose. Connect your wallet to interact with the token and presale on-chain.", note: "Currently deployed on Polygon Amoy testnet." },
+  { id: "play", label: "Games", icon: Swords, title: "Games are the starting point.", description: "Regalium is developing games built around skill, competition and player progression. RGLM is intended to connect these experiences as they become available.", note: "Games are in development. Releases will be announced here." },
+  { id: "earn", label: "Rewards", icon: Gem, title: "A role in player rewards.", description: "The plan is for RGLM to support eligible gameplay rewards, tournament incentives and other in-game features. What players can earn or use will depend on each game's rules.", note: "Rewards are planned, not currently guaranteed or available." },
+  { id: "own", label: "Your wallet", icon: ShieldCheck, title: "You hold the token.", description: "RGLM is an ERC-20 token on Polygon. It can be held in a compatible wallet and transferred between compatible addresses, subject to the token contract and network.", note: "The current contract is deployed on Polygon Amoy testnet, not Polygon mainnet." },
 ];
 
 export function EcosystemTabs() {
@@ -17,8 +17,8 @@ export function EcosystemTabs() {
     <section id="ecosystem" className="bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
-          <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> THE RGLM ECOSYSTEM</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">Three ways RGLM fits into the game.</h2></div>
-          <p className="max-w-md text-base leading-relaxed text-slate-400 lg:justify-self-end">Explore how the token connects gameplay, rewards and ownership across supported experiences.</p>
+          <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> WHERE RGLM FITS</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">One token, built for the games we make.</h2></div>
+          <p className="max-w-md text-base leading-relaxed text-slate-400 lg:justify-self-end">Here is what RGLM is being built to do. Some of these features are still in development and are not live yet.</p>
         </div>
         <div className="grid gap-12 lg:grid-cols-[.65fr_1.35fr] lg:gap-24">
           <div className="flex flex-row gap-2 overflow-x-auto border-b border-white/15 pb-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-b-0 lg:border-l lg:pb-0">
@@ -32,7 +32,7 @@ export function EcosystemTabs() {
           <div key={active.id} className="grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-[5rem_1fr] sm:gap-10">
             <div className="flex h-14 w-14 items-center justify-center border border-amber-300/40 text-amber-300"><Icon className="h-6 w-6" strokeWidth={1.5} /></div>
             <div>
-              <div className="flex flex-wrap items-center gap-3"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-amber-300">{active.label} / RGLM</span>{active.id === "play" && <span className="text-[10px] font-bold uppercase tracking-[.16em] text-white/45">Coming soon</span>}</div>
+              <div className="flex flex-wrap items-center gap-3"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-amber-300">{active.label} / RGLM</span>{active.id !== "own" && <span className="text-[10px] font-bold uppercase tracking-[.16em] text-white/45">In development</span>}</div>
               <h3 className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-[.98] tracking-[-.055em] text-white sm:text-6xl">{active.title}</h3>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{active.description}</p>
               <p className="mt-6 border-l border-amber-300/60 pl-4 text-sm text-slate-400">{active.note}</p>
