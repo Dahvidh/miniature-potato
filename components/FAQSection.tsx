@@ -6,43 +6,43 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "What is Regalium Tokens?",
-    answer: "Regalium Tokens is a gaming-focused digital token ecosystem. RGLM is intended to connect supported games with in-game utility, eligible player rewards and community competitions."
+    answer: "Regalium is building a gaming ecosystem, and RGLM is the token at its centre. The aim is to use one token across supported Regalium games and services."
   },
   {
-    question: "What is RGLM used for?",
-    answer: "RGLM is designed for use across supported Regalium experiences, including eligible game rewards, tournament incentives and in-game utility. The exact features and reward rules will be published for each supported game before they launch."
+    question: "What can I use RGLM for?",
+    answer: "RGLM is being built for use in supported games, the Regalium game store and selected player features. Planned uses include in-game utility, tournament incentives and eligible player rewards. These features are not all live yet."
   },
   {
-    question: "Which blockchain does RGLM use?",
-    answer: "RGLM is an ERC-20 token deployed on Polygon. The current website contracts are on Polygon Amoy testnet, not Polygon mainnet. Check the network and contract details before making any transaction."
+    question: "Can I play Regalium games now?",
+    answer: "The games are still in development. We will announce releases and explain how RGLM works in each game when they are ready."
   },
   {
-    question: "What is the total supply of RGLM?",
-    answer: "The stated fixed total supply is 100,000,000 RGLM. The token is designed with a fixed supply rather than ongoing token inflation."
+    question: "Can I earn RGLM by playing?",
+    answer: "Player rewards are part of the plan, but they are not a guaranteed or currently available source of income. Each game will have its own eligibility requirements and reward rules."
   },
   {
-    question: "What is the current presale rate?",
-    answer: "The published presale rate is 1 POL for 2 RGLM. The current deployment is on Polygon Amoy testnet, so this is a testnet presale interaction and should not be treated as a live mainnet sale."
+    question: "Which blockchain is RGLM on?",
+    answer: "RGLM is an ERC-20 token on Polygon. The contract currently shown on this website is on Polygon Amoy, which is a test network. It is not the Polygon mainnet deployment."
   },
   {
-    question: "How do I connect my wallet?",
-    answer: "Select Connect Wallet on the website and approve the connection in your compatible wallet. Make sure your wallet is set to Polygon Amoy testnet. You remain in control of approving transactions and can disconnect the site from your wallet's connected-app settings."
+    question: "What is the total supply?",
+    answer: "The fixed total supply is 100,000,000 RGLM. The allocation is split between the team, game store and presale."
   },
   {
-    question: "Can I transfer RGLM to another wallet?",
-    answer: "RGLM follows the ERC-20 token standard. It can be held in a compatible wallet and transferred to another compatible address, subject to the network and token contract."
+    question: "What is the presale rate?",
+    answer: "The current testnet presale rate is 1 POL for 2 RGLM. This is on Polygon Amoy testnet, so do not mistake it for a live mainnet sale."
   },
   {
-    question: "Are Regalium games and player rewards available now?",
-    answer: "The gaming ecosystem is in development and game releases are marked as coming soon. Reward availability is not guaranteed today; it will depend on each supported game's launch, eligibility requirements and published rules."
+    question: "How do I hold RGLM?",
+    answer: "You need a compatible crypto wallet. Add the Polygon Amoy network and use the token contract address published on this website to view the testnet token. Always check the network and address before making a transaction."
   },
   {
-    question: "Where can I verify the token and presale contracts?",
-    answer: "You can inspect the RGLM token contract and presale contract on Polygon Amoy Polygonscan. Always compare the address shown on the official website before interacting with a contract."
+    question: "Can I send RGLM to another wallet?",
+    answer: "Yes. RGLM follows the ERC-20 standard, so it can be transferred between compatible addresses, subject to the token contract and the network you are using."
   },
   {
-    question: "Where can I get official updates or help?",
-    answer: "Use the official Regalium Tokens channels: X, Telegram and Discord. Be cautious of unsolicited messages, fake support accounts and anyone asking for your recovery phrase or private key."
+    question: "Where can I get real updates?",
+    answer: "Follow the official Regalium Tokens accounts linked on this website. Be careful with copycat accounts and unsolicited messages. The team will never need your wallet recovery phrase or private key."
   }
 ];
 
@@ -54,13 +54,13 @@ export function FAQSection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300">
-            <span className="h-px w-8 bg-amber-300" /> RGLM EXPLAINED
+            <span className="h-px w-8 bg-amber-300" /> THE BASICS
           </p>
           <h2 className="max-w-xl font-display text-5xl font-semibold leading-[.94] tracking-[-.065em] text-white sm:text-7xl">
-            Questions about Regalium Tokens?
+            Still figuring out RGLM?
           </h2>
           <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">
-            Learn what RGLM is, what it is being built to do and how to check the current token details before connecting your wallet.
+            Start here. These are the things people usually want to know before they get involved.
           </p>
           <a href="/whitepaper" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-4">
             Read the whitepaper <span aria-hidden="true">→</span>
