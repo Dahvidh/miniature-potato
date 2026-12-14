@@ -4,6 +4,7 @@ import { WipMarquee } from "@/components/WipMarquee";
 import { StatsCounter } from "@/components/StatsCounter";
 import { EcosystemTabs } from "@/components/EcosystemTabs";
 import { TrailerSection } from "@/components/TrailerSection";
+import { FAQSection } from "@/components/FAQSection";
 import { Footer } from "@/components/Footer";
 import { PresaleProvider } from "@/components/PresaleProvider";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
         <WipMarquee />
         <StatsCounter />
         <EcosystemTabs />
+        <FAQSection />
         <TrailerSection />
         <Footer />
       </main>
