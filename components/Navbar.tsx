@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useOpenPresale } from "@/components/PresaleProvider";
 import dynamic from "next/dynamic";
 import { ChevronDown, Gamepad2, Compass } from "lucide-react";
 
@@ -21,54 +20,26 @@ const gamesMenu = {
 };
 
 export function Navbar() {
-  const openPresale = useOpenPresale();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [walletRequested, setWalletRequested] = useState(false);
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 py-3">
-      <nav className="max-w-7xl mx-auto flex items-center justify-between rounded-2xl bg-[#0F1B2B]/85 backdrop-blur-md border border-white/10 px-5 py-3 shadow-2xl">
-        <a href="/" className="flex items-center gap-2.5 group" aria-label="Regalium Tokens home">
-          <img src="/regalium-logo.svg" alt="Regalium Tokens" width="40" height="40" className="w-10 h-10 object-contain transition group-hover:scale-105" />
-          <span className="font-display text-xl tracking-wide text-white">Regalium Tokens </span>
+    <header className="fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between border-b border-white/15 bg-[#0B131E]/90 px-2 py-3 backdrop-blur-md sm:px-4">
+        <a href="/" className="group flex items-center gap-2.5" aria-label="Regalium Tokens home">
+          <img src="/regalium-logo.svg" alt="Regalium Tokens" width="38" height="38" className="h-9 w-9 object-contain transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105" />
+          <span className="font-display text-lg font-semibold tracking-[-.04em] text-white sm:text-xl">Regalium Tokens</span>
         </a>
-
-        <div className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
           <div className="relative" onMouseEnter={() => setOpenDropdown(true)} onMouseLeave={() => setOpenDropdown(false)}>
-            <button aria-expanded={openDropdown} onClick={() => setOpenDropdown((value) => !value)} className="flex items-center gap-1 hover:text-amber-300 transition py-2">
-              Games <ChevronDown className="w-4 h-4" />
-            </button>
-            {openDropdown && (
-              <div className="absolute left-0 top-full pt-2 w-[520px]">
-                <div className="grid grid-cols-2 gap-4 p-5 rounded-2xl bg-[#122033] border border-white/15 shadow-2xl">
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-sky-400 font-bold mb-3 flex items-center gap-1.5"><Gamepad2 className="w-3.5 h-3.5" />Games that support Regalium Tokens</p>
-                    <div className="space-y-2.5">
-                      {gamesMenu.skyMavis.map((item) => <a key={item.name} href="#ecosystem" className="block p-2.5 rounded-xl hover:bg-white/5 transition">
-                        <div className="flex items-center gap-2"><span className="font-bold text-white text-sm">{item.name}</span><span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">{item.tag}</span></div>
-                        <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
-                      </a>)}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-3 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Token & Community</p>
-                    <div className="space-y-2.5">
-                      {gamesMenu.thirdParty.map((item) => <a key={item.name} href="#ecosystem" className="block p-2.5 rounded-xl hover:bg-white/5 transition">
-                        <span className="font-bold text-white text-sm">{item.name}</span><p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
-                      </a>)}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+            <button aria-expanded={openDropdown} onClick={() => setOpenDropdown((value) => !value)} className="flex items-center gap-1 py-2 transition-colors duration-300 hover:text-amber-300">Games <ChevronDown className="h-4 w-4" /></button>
+            {openDropdown && <div className="absolute left-0 top-full w-[520px] pt-3"><div className="grid grid-cols-2 gap-5 border border-white/15 bg-[#101B29] p-6 shadow-2xl">
+              <div><p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300"><Gamepad2 className="h-3.5 w-3.5" /> Games that support RGLM</p><div className="space-y-3">{gamesMenu.skyMavis.map((item) => <a key={item.name} href="#ecosystem" className="block py-1 transition-transform duration-300 hover:translate-x-1"><span className="flex items-center gap-2 text-sm font-semibold text-white">{item.name}<span className="text-[9px] text-amber-300">{item.tag}</span></span><span className="mt-1 block text-xs text-slate-400">{item.desc}</span></a>)}</div></div>
+              <div><p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300"><Compass className="h-3.5 w-3.5" /> Token & community</p><div className="space-y-3">{gamesMenu.thirdParty.map((item) => <a key={item.name} href="#ecosystem" className="block py-1 transition-transform duration-300 hover:translate-x-1"><span className="text-sm font-semibold text-white">{item.name}</span><span className="mt-1 block text-xs text-slate-400">{item.desc}</span></a>)}</div></div>
+            </div></div>}
           </div>
-          <a href="#stats" className="hover:text-amber-300 transition">Tokenomics</a>
-          <a href="#lore" className="hover:text-amber-300 transition">Roadmap</a>
-          <a href="#ecosystem" className="hover:text-amber-300 transition">Utility</a>
-          <a href="#trailer" className="hover:text-amber-300 transition">Community</a>
+          <a href="#stats" className="transition-colors duration-300 hover:text-amber-300">Tokenomics</a><a href="#lore" className="transition-colors duration-300 hover:text-amber-300">Development</a><a href="#ecosystem" className="transition-colors duration-300 hover:text-amber-300">Utility</a><a href="#trailer" className="transition-colors duration-300 hover:text-amber-300">Community</a>
         </div>
-
-        {walletRequested ? <WalletConnectControl /> : <button onClick={() => setWalletRequested(true)} className="px-5 py-2.5 rounded-xl font-display text-sm tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_4px_0_#b45309] active:translate-y-0.5 hover:brightness-105 transition cursor-pointer">Connect wallet</button>}
+        {walletRequested ? <WalletConnectControl /> : <button onClick={() => setWalletRequested(true)} className="border border-amber-300/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-amber-200 transition-all duration-300 hover:bg-amber-300 hover:text-[#101722] active:translate-y-0.5 sm:text-sm">Connect wallet</button>}
       </nav>
     </header>
   );

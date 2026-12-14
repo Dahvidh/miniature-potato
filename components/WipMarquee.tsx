@@ -1,55 +1,29 @@
-const artCardsRow1 = [
-  { title: "Regalium Arena", tag: "Gaming", color: "from-sky-500/30 to-indigo-600/30" },
-  { title: "RGLM Player Rewards", tag: "Rewards", color: "from-amber-500/30 to-orange-600/30" },
-  { title: "Competitive Game Modes", tag: "Gameplay", color: "from-emerald-500/30 to-teal-600/30" },
-  { title: "A Connected Game Economy", tag: "Ecosystem", color: "from-rose-500/30 to-purple-600/30" },
-];
-
-const artCardsRow2 = [
-  { title: "100 Million Fixed Supply", tag: "Tokenomics", color: "from-cyan-500/30 to-blue-600/30" },
-  { title: "Polygon Network", tag: "Blockchain", color: "from-lime-500/30 to-emerald-600/30" },
-  { title: "Community Participation", tag: "Community", color: "from-green-500/30 to-teal-700/30" },
-  { title: "Digital Asset Utility", tag: "Utility", color: "from-fuchsia-500/30 to-indigo-600/30" },
+const features = [
+  { number: "01", title: "Games", detail: "Skill-based experiences, competitive modes and new game releases." },
+  { number: "02", title: "Player rewards", detail: "Reward mechanics for eligible gameplay and community participation." },
+  { number: "03", title: "Digital goods", detail: "A game store designed to support RGLM utility across the ecosystem." },
+  { number: "04", title: "On-chain assets", detail: "RGLM ownership and transfers through compatible Polygon wallets." },
 ];
 
 export function WipMarquee() {
   return (
-    <section id="lore" className="py-20 overflow-hidden border-y border-white/5 bg-[#091019]">
-      <div className="max-w-7xl mx-auto px-4 mb-10 text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-sky-400">
-          The Regalium Ecosystem
-        </span>
-        <h2 className="font-display text-3xl sm:text-5xl mt-2">Built for players...</h2>
-      </div>
-
-      <div className="mb-5 overflow-hidden">
-        <div className="animate-marquee-left gap-5">
-          {[...artCardsRow1, ...artCardsRow1].map((card, idx) => (
-            <div
-              key={idx}
-              className={`w-72 sm:w-80 h-44 rounded-2xl bg-gradient-to-br ${card.color} border border-white/10 p-5 flex flex-col justify-between shrink-0`}
-            >
-              <span className="self-start text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/40 text-white/90">
-                {card.tag}
-              </span>
-              <p className="font-display text-lg text-white">{card.title}</p>
-            </div>
-          ))}
+    <section id="lore" className="relative overflow-hidden bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
+        <div className="max-w-xl">
+          <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> WHAT WE ARE BUILDING</p>
+          <h2 className="font-display text-5xl font-semibold leading-[.96] tracking-[-.065em] text-white sm:text-7xl">A token with a job to do.</h2>
+          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">Regalium Tokens connects games and player activity through RGLM. These are the parts of the ecosystem in development.</p>
+          <a href="#ecosystem" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-5">See how it works <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-
-      <div className="overflow-hidden">
-        <div className="animate-marquee-right gap-5">
-          {[...artCardsRow2, ...artCardsRow2].map((card, idx) => (
-            <div
-              key={idx}
-              className={`w-72 sm:w-80 h-44 rounded-2xl bg-gradient-to-br ${card.color} border border-white/10 p-5 flex flex-col justify-between shrink-0`}
-            >
-              <span className="self-start text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/40 text-white/90">
-                {card.tag}
-              </span>
-              <p className="font-display text-lg text-white">{card.title}</p>
-            </div>
+        <div className="divide-y divide-white/15 border-y border-white/15">
+          {features.map((feature) => (
+            <article key={feature.number} className="group grid gap-3 py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-5">
+              <span className="pt-1 text-xs tabular-nums text-amber-300/75">{feature.number}</span>
+              <div className="grid gap-2 sm:grid-cols-[.7fr_1fr] sm:items-baseline">
+                <h3 className="font-display text-2xl font-semibold tracking-[-.04em] text-white transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">{feature.title}</h3>
+                <p className="max-w-sm text-sm leading-relaxed text-slate-400">{feature.detail}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>

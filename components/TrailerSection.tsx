@@ -1,40 +1,22 @@
-import { Send, MessageCircle, X } from "lucide-react";
+import { Send, MessageCircle, X, ArrowUpRight } from "lucide-react";
+
+const socials = [
+  { name: "X", href: "https://x.com/officialregaliumtokens", Icon: X, handle: "@officialregaliumtokens" },
+  { name: "Telegram", href: "https://t.me/regaliumtokens", Icon: Send, handle: "t.me/regaliumtokens" },
+  { name: "Discord", href: "https://discord.gg/regaliumtokens", Icon: MessageCircle, handle: "Join the server" },
+];
 
 export function TrailerSection() {
-  const socials = [
-    { name: "X", href: "https://x.com/officialregaliumtokens", Icon: X },
-    { name: "Telegram", href: "https://t.me/regaliumtokens", Icon: Send },
-    { name: "Discord", href: "https://discord.gg/regaliumtokens", Icon: MessageCircle },
-  ];
-
   return (
-    <section id="trailer" className="py-24 px-4 max-w-6xl mx-auto">
-      <div className="rounded-3xl bg-gradient-to-br from-[#162840] to-[#0E1929] border border-white/10 p-8 sm:p-12 text-center">
-        <h2 className="font-display text-3xl sm:text-5xl">Join the Regalium Community</h2>
-        <p className="mt-3 text-slate-300 max-w-xl mx-auto">
-          Follow the journey as Regalium expands its games, token utility and player community.
-        </p>
-        <div className="mt-8 max-w-4xl mx-auto rounded-2xl border border-white/15 bg-slate-950/70 px-6 py-9 sm:px-10">
-          <p className="text-xs font-semibold tracking-[0.28em] uppercase text-amber-300 mb-7">
-            Find us across the community
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
-            {socials.map(({ name, href, Icon }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit Regalium on ${name}`}
-                className="group flex flex-col items-center gap-3 text-slate-300 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-xl"
-              >
-                <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-white/15 bg-white/[0.04] flex items-center justify-center text-amber-300 transition-all group-hover:border-amber-300/60 group-hover:bg-amber-300/10 group-hover:-translate-y-1">
-                  <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.7} />
-                </span>
-                <span className="text-xs tracking-wide">{name}</span>
-              </a>
-            ))}
-          </div>
+    <section id="trailer" className="bg-[#101B29] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end lg:gap-24">
+        <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> OFFICIAL CHANNELS</p><h2 className="font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">Follow Regalium Tokens.</h2><p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">Official announcements, community discussions and project updates.</p></div>
+        <div className="divide-y divide-white/15 border-y border-white/15">
+          {socials.map(({ name, href, Icon, handle }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Visit Regalium Tokens on ${name}`} className="group flex items-center gap-5 py-6 transition-colors duration-300 hover:text-amber-300">
+            <Icon className="h-6 w-6 shrink-0 text-amber-300" strokeWidth={1.6} />
+            <span className="min-w-0 flex-1"><span className="block font-display text-2xl font-semibold tracking-[-.035em] text-white">{name}</span><span className="mt-1 block text-sm text-slate-400">{handle}</span></span>
+            <ArrowUpRight className="h-5 w-5 text-white/35 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-amber-300" />
+          </a>)}
         </div>
       </div>
     </section>

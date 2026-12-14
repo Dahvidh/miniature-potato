@@ -1,38 +1,51 @@
 "use client";
 
 import { useOpenPresale } from "@/components/PresaleProvider";
-import { Play, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 export function HeroAtiasLegacy() {
   const onOpenRegister = useOpenPresale();
   return (
-    <section className="regalium-hero relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-28 pb-20 px-4">
-      <div className="regalium-hero-backdrop absolute inset-0" aria-hidden="true">
-        <div className="regalium-hero-halo" />
-        <div className="regalium-hero-grid" />
-        <div className="regalium-hero-orbit regalium-hero-orbit-a" />
-        <div className="regalium-hero-orbit regalium-hero-orbit-b" />
-        <span className="regalium-hero-star regalium-hero-star-a" />
-        <span className="regalium-hero-star regalium-hero-star-b" />
-        <span className="regalium-hero-star regalium-hero-star-c" />
-      </div>
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <div className="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold tracking-widest uppercase mb-6">
-          <Sparkles className="w-3.5 h-3.5" /> The next era of gaming
+    <section className="regalium-hero relative min-h-[88svh] flex items-end overflow-hidden px-5 sm:px-8 lg:px-12 pt-32 pb-16 sm:pb-20">
+      <div className="absolute inset-0 bg-[#0B131E]" aria-hidden="true" />
+      <div className="absolute right-[-12rem] top-20 h-[34rem] w-[34rem] rounded-full bg-amber-400/[0.045] blur-3xl" aria-hidden="true" />
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-12 lg:grid-cols-[1.5fr_.7fr] lg:gap-20">
+        <div className="max-w-4xl">
+          <p className="hero-enter mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.24em] text-amber-300">
+            <span className="h-px w-9 bg-amber-300" /> REGALIUM TOKENS <span className="text-white/35">/ RGLM</span>
+          </p>
+          <h1 className="regalium-wordmark hero-enter hero-enter-1 max-w-5xl font-display text-[clamp(3.5rem,9.3vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em] text-white">
+            PLAY.<br /><span className="text-amber-300">COMPETE.</span><br />EARN. OWN.
+          </h1>
+          <p className="hero-enter hero-enter-2 mt-8 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            RGLM is the token for a growing gaming ecosystem. Use it across supported games, digital goods and player-focused experiences.
+          </p>
+          <div className="hero-enter hero-enter-3 mt-9 flex flex-wrap items-center gap-5">
+            <button onClick={onOpenRegister} className="regalium-primary-cta group inline-flex items-center gap-4 bg-amber-300 px-6 py-4 text-sm font-bold uppercase tracking-wide text-[#101722] transition duration-300 hover:bg-amber-200 active:translate-y-1">
+              Buy RGLM <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </button>
+            <a href="#ecosystem" className="group inline-flex items-center gap-3 py-3 text-sm font-semibold text-white/75 transition-colors duration-300 hover:text-amber-300">
+              Explore the ecosystem <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1 group-hover:translate-x-1" />
+            </a>
+          </div>
         </div>
-        <h1 className="regalium-wordmark hero-enter hero-enter-1 font-display text-5xl sm:text-7xl md:text-8xl tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-100 to-amber-400 drop-shadow-sm">REGALIUM TOKENS</h1>
-        <p className="hero-enter hero-enter-2 mt-4 font-display text-sm sm:text-lg tracking-[0.25em] text-sky-300 uppercase">Play &bull; Compete &bull; Earn &bull; Own</p>
-        <p className="hero-enter hero-enter-3 mt-6 max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
-          Enter a player-powered gaming ecosystem where skill, competition and digital ownership come together. RGLM connects games, rewards and the Regalium Tokens economy.
-        </p>
-        <div className="hero-enter hero-enter-4 mt-9 flex flex-wrap items-center justify-center gap-4">
-          <button onClick={onOpenRegister} className="regalium-primary-cta px-8 py-4 rounded-2xl font-display text-base tracking-wide bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 font-bold shadow-[0_5px_0_#b45309] hover:brightness-105 active:translate-y-0.5 transition cursor-pointer">BUY RGLM</button>
-          <a href="#trailer" className="px-7 py-4 rounded-2xl font-display text-base tracking-wide bg-white/10 hover:bg-white/15 border border-white/15 text-white flex items-center gap-2.5 transition"><Play className="w-4 h-4 fill-current" /> EXPLORE REGALIUM TOKENS</a>
-        </div>
+        <aside className="hero-enter hero-enter-4 border-l border-white/15 pl-6 lg:mb-2 lg:pl-8">
+          <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-white/45">Token overview</p>
+          <p className="mt-3 font-display text-5xl font-semibold leading-none tracking-[-.06em] text-white sm:text-6xl">100<span className="text-amber-300">M</span></p>
+          <p className="mt-2 text-sm text-slate-400">Fixed RGLM supply</p>
+          <div className="mt-7 h-px w-full bg-white/15" />
+          <div className="mt-5 flex items-center justify-between gap-4 text-sm">
+            <span className="text-slate-400">Network</span><span className="font-semibold text-white">Polygon</span>
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-4 text-sm">
+            <span className="text-slate-400">Token standard</span><span className="font-semibold text-white">ERC-20</span>
+          </div>
+          <p className="mt-6 text-[10px] uppercase tracking-[.16em] text-amber-300/80">Amoy testnet deployment</p>
+        </aside>
       </div>
-      <div className="regalium-scroll-cue absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[0.32em] text-white/40" aria-hidden="true">
-        <span>Discover</span><span className="regalium-scroll-line" />
-      </div>
+      <a href="#lore" aria-label="Scroll to ecosystem overview" className="absolute bottom-7 right-8 hidden items-center gap-3 text-[10px] uppercase tracking-[.2em] text-white/40 transition-colors hover:text-amber-300 lg:flex">
+        Scroll to explore <span className="h-8 w-px bg-amber-300/60" />
+      </a>
     </section>
   );
 }

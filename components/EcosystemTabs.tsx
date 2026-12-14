@@ -1,51 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { Swords, Gem, ShieldCheck } from "lucide-react";
+import { Swords, Gem, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 const pillars = [
-  { id: "play", label: "Play", icon: Swords, title: "Play Games Built Around Skill", description: "Enter the Regalium gaming ecosystem, compete in challenging game modes and build your reputation through play.", accent: "play", badge: "Regalium Game Ecosystem" },
-  { id: "earn", label: "Earn", icon: Gem, title: "Rewards With Real Utility", description: "RGLM is designed to support player rewards and in-game utility, connecting gameplay achievements with a blockchain-based token economy.", accent: "earn", badge: "RGLM Utility Token" },
-  { id: "own", label: "Own", icon: ShieldCheck, title: "Built on Polygon", description: "RGLM is an ERC-20 token on Polygon that you can own and hold in your compatible wallet. You remain in control of your tokens and can withdraw or transfer them to another wallet whenever you choose. Connect your wallet to interact with RGLM and the presale directly on-chain.", accent: "own", badge: "Polygon Network" },
+  { id: "play", label: "Play", icon: Swords, title: "Games built around skill.", description: "Regalium's game ecosystem is being developed around competitive play, challenging game modes and player progression.", note: "Game releases are coming soon." },
+  { id: "earn", label: "Earn", icon: Gem, title: "Utility for player activity.", description: "RGLM is designed to support eligible player rewards, tournament incentives and in-game utility, subject to each experience's published rules.", note: "Reward availability depends on each supported game." },
+  { id: "own", label: "Own", icon: ShieldCheck, title: "Your token. Your wallet.", description: "RGLM is an ERC-20 token on Polygon. Hold it in a compatible wallet and transfer it to another wallet whenever you choose. Connect your wallet to interact with the token and presale on-chain.", note: "Currently deployed on Polygon Amoy testnet." },
 ];
 
 export function EcosystemTabs() {
   const [activeId, setActiveId] = useState("play");
   const active = pillars.find((pillar) => pillar.id === activeId) ?? pillars[0];
+  const Icon = active.icon;
   return (
-    <section id="ecosystem" className="py-24 px-4 bg-[#0D1724] border-y border-white/5">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl sm:text-5xl">The Regalium Ecosystem</h2>
-          <p className="mt-3 text-slate-400">One token. A growing world of player experiences.</p>
+    <section id="ecosystem" className="bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
+          <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> THE RGLM ECOSYSTEM</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">Three ways RGLM fits into the game.</h2></div>
+          <p className="max-w-md text-base leading-relaxed text-slate-400 lg:justify-self-end">Explore how the token connects gameplay, rewards and ownership across supported experiences.</p>
         </div>
-        <div className="flex justify-center gap-3 mb-10">
-          {pillars.map((pillar) => {
-            const Icon = pillar.icon;
-            const selected = pillar.id === activeId;
-            return <button key={pillar.id} onClick={() => setActiveId(pillar.id)} aria-pressed={selected}
-              className={`regalium-pillar-tab relative px-6 py-3 rounded-2xl font-display text-base flex items-center gap-2 transition cursor-pointer ${selected ? "is-active text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}>
-              {selected && <span className="absolute inset-0 rounded-2xl bg-amber-400" />}
-              <span className="relative z-10 flex items-center gap-2"><Icon className="w-4 h-4" /> {pillar.label}</span>
-            </button>;
-          })}
-        </div>
-        <div key={active.id} className="regalium-ecosystem-panel grid md:grid-cols-2 gap-8 items-center rounded-3xl bg-[#132236] border border-white/10 p-8 sm:p-12">
-          <div className="regalium-panel-copy">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-amber-300 mb-4">{active.badge}</span>
-            {active.id === "play" && <span className="ml-2 inline-flex items-center rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-300">Coming Soon</span>}
-            <h3 className="font-display text-2xl sm:text-4xl text-white">{active.title}</h3>
-            <p className="mt-4 text-slate-300 leading-relaxed text-base sm:text-lg">{active.description}</p>
+        <div className="grid gap-12 lg:grid-cols-[.65fr_1.35fr] lg:gap-24">
+          <div className="flex flex-row gap-2 overflow-x-auto border-b border-white/15 pb-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-b-0 lg:border-l lg:pb-0">
+            {pillars.map((pillar, index) => {
+              const selected = pillar.id === activeId;
+              return <button key={pillar.id} onClick={() => setActiveId(pillar.id)} aria-pressed={selected} className={`group flex shrink-0 items-center gap-4 py-4 text-left transition-all duration-300 lg:-ml-px lg:border-l-2 lg:pl-6 ${selected ? "border-amber-300 text-white" : "border-transparent text-slate-500 hover:text-slate-200"}`}>
+                <span className="text-xs tabular-nums text-amber-300/70">0{index + 1}</span><span className="font-display text-2xl font-semibold tracking-[-.04em]">{pillar.label}</span><span className={`ml-auto hidden transition-transform duration-300 group-hover:translate-x-1 lg:block ${selected ? "text-amber-300" : "text-white/20"}`}>→</span>
+              </button>;
+            })}
           </div>
-          <div className={`regalium-scene regalium-scene-${active.accent}`} aria-label={`${active.label} visual`} role="img">
-            <div className="regalium-scene-orbit regalium-scene-orbit-one" />
-            <div className="regalium-scene-orbit regalium-scene-orbit-two" />
-            <div className="regalium-scene-core">
-              <img src="/regalium-logo.svg" alt="" width="512" height="512" className="w-20 h-20 object-contain drop-shadow-[0_0_20px_rgba(245,190,91,0.28)]" />
+          <div key={active.id} className="grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-[5rem_1fr] sm:gap-10">
+            <div className="flex h-14 w-14 items-center justify-center border border-amber-300/40 text-amber-300"><Icon className="h-6 w-6" strokeWidth={1.5} /></div>
+            <div>
+              <div className="flex flex-wrap items-center gap-3"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-amber-300">{active.label} / RGLM</span>{active.id === "play" && <span className="text-[10px] font-bold uppercase tracking-[.16em] text-white/45">Coming soon</span>}</div>
+              <h3 className="mt-4 max-w-2xl font-display text-4xl font-semibold leading-[.98] tracking-[-.055em] text-white sm:text-6xl">{active.title}</h3>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{active.description}</p>
+              <p className="mt-6 border-l border-amber-300/60 pl-4 text-sm text-slate-400">{active.note}</p>
+              <a href="/whitepaper" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-5">Read the RGLM whitepaper <ArrowUpRight className="h-4 w-4" /></a>
             </div>
-            <div className="regalium-scene-shard regalium-scene-shard-one" />
-            <div className="regalium-scene-shard regalium-scene-shard-two" />
-            <div className="regalium-scene-caption">{active.label} / REGALIUM</div>
           </div>
         </div>
       </div>
