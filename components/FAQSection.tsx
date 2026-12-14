@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "What is Regalium Tokens?",
-    answer: "Regalium is building a gaming ecosystem, and RGLM is the token at its centre. The aim is to use one token across supported Regalium games and services."
+    answer: "RGLM is a withdrawable gameplay reward token built on the Polygon blockchain."
   },
   {
     question: "What can I use RGLM for?",
