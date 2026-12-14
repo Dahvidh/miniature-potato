@@ -25,7 +25,7 @@ export function HeroAtiasLegacy() {
           </p>
           <div className="hero-enter hero-enter-3 mt-9 flex flex-wrap items-center gap-5">
             <button onClick={onOpenRegister} className="regalium-primary-cta group inline-flex items-center gap-4 bg-amber-300 px-6 py-4 text-sm font-bold uppercase tracking-wide text-[#101722] transition duration-300 hover:bg-amber-200 active:translate-y-1">
-              Explore RGLM <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              Buy RGLM <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </button>
             <a href="#ecosystem" className="group inline-flex items-center gap-3 py-3 text-sm font-semibold text-white/75 transition-colors duration-300 hover:text-amber-300">
               How it fits together <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1 group-hover:translate-x-1" />
