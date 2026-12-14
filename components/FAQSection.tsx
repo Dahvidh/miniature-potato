@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: "Which blockchain is RGLM on?",
-    answer: "RGLM is an ERC-20 token on Polygon. The contract currently shown on this website is on Polygon Amoy, which is a test network. It is not the Polygon mainnet deployment."
+    answer: "RGLM is an ERC-20 token on Polygon."
   },
   {
     question: "What is the total supply?",
