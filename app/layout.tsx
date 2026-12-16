@@ -9,7 +9,7 @@ const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"],
 
 export const metadata: Metadata = {
   title: "Regalium Tokens — Play. Compete. Earn. Own.",
-  description: "Discover Regalium Tokens, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
+  description: "Regalium Token, a gameplay reward token, rewarding gamers and the global gaming ecosystem.",
   icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon.png", type: "image/png", sizes: "64x64" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
 };
 
