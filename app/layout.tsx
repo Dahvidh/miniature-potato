@@ -10,7 +10,7 @@ const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"],
 export const metadata: Metadata = {
   title: "Regalium Tokens — Play. Compete. Earn. Own.",
   description: "Discover Regalium Tokens, a player-powered gaming ecosystem connected by the RGLM utility token on Polygon.",
-  icons: { icon: [{ url: "/regalium-logo.svg", type: "image/svg+xml" }] },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
