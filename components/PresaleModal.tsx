@@ -8,6 +8,10 @@ import { Wallet, X, ArrowUpRight } from "lucide-react";
 
 const PRESALE_ADDRESS = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
 const AMOY_CHAIN_ID = BigInt(80002);
+const AMOY_RPC_URLS = [
+  "https://polygon-amoy.g.alchemy.com/v2/alch_91Y3DB4yHnIANzbG9yXKF",
+  "https://rpc-amoy.polygon.technology",
+];
 const PRESALE_ABI = [
   "function buyTokens() external payable",
   "function saleActive() view returns (bool)",
@@ -18,6 +22,7 @@ const PRESALE_ABI = [
 export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose: () => void }) {
   const [amount, setAmount] = useState("1");
   const [saleActive, setSaleActive] = useState(false);
+  const [saleStatusKnown, setSaleStatusKnown] = useState(false);
   const [saleClosed, setSaleClosed] = useState(false);
   const [rate, setRate] = useState("2");
   const [loading, setLoading] = useState(false);
@@ -56,19 +61,36 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
   async function refreshSale() {
     setChecking(true);
     try {
-      const provider = new JsonRpcProvider("https://rpc-amoy.polygon.technology");
-      const contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
-      const [active, closed, currentRate] = await Promise.all([
-        contract.saleActive(),
-        contract.saleClosed(),
-        contract.rate()
-      ]);
-      setSaleActive(Boolean(active));
-      setSaleClosed(Boolean(closed));
-      setRate(currentRate.toString());
+      let lastError: unknown;
+      for (const rpcUrl of AMOY_RPC_URLS) {
+        try {
+          const provider = new JsonRpcProvider(
+            rpcUrl,
+            { name: "polygon-amoy", chainId: 80002 },
+            { staticNetwork: true }
+          );
+          const contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, provider);
+          const [active, closed, currentRate] = await Promise.all([
+            contract.saleActive(),
+            contract.saleClosed(),
+            contract.rate()
+          ]);
+          setSaleActive(Boolean(active));
+          setSaleClosed(Boolean(closed));
+          setRate(currentRate.toString());
+          setSaleStatusKnown(true);
+          setMessage("");
+          return;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError ?? new Error("All Polygon Amoy RPC endpoints failed.");
     } catch (error) {
-      console.error("Unable to read presale state", error);
-      setMessage("Could not read the presale contract. Confirm Polygon Amoy is available.");
+      console.error("Unable to read presale state from Polygon Amoy RPC endpoints", error);
+      setSaleStatusKnown(false);
+      setSaleActive(false);
+      setMessage("Could not read the presale contract. The network read failed; presale status is currently unknown.");
     } finally {
       setChecking(false);
     }
@@ -183,14 +205,16 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
           </div>
           <button
             type="submit"
-            disabled={loading || checking || !saleActive || saleClosed}
+            disabled={loading || checking || !saleStatusKnown || !saleActive || saleClosed}
             className="w-full py-3 rounded-xl font-display font-bold bg-amber-400 text-slate-950 hover:brightness-105 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading
               ? "PROCESSING..."
               : checking
                 ? "CHECKING PRESALE..."
-                : saleClosed
+                : !saleStatusKnown
+                  ? "STATUS UNAVAILABLE"
+                  : saleClosed
                   ? "PRESALE CLOSED"
                   : !saleActive
                     ? "PRESALE PAUSED"
