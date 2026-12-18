@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import "@/config/reown-client";
 import { BrowserProvider, Contract, JsonRpcProvider, parseEther } from "ethers";
-import { useAppKit, useAppKitAccount, useAppKitProvider } from "@reown/appkit/react";
+import { useAppKit, useAppKitAccount, useAppKitNetwork, useAppKitProvider } from "@reown/appkit/react";
+import { networks } from "@/config/reown";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
 
 const PRESALE_ADDRESS = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
@@ -32,6 +33,7 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
   const { open } = useAppKit();
   const { address, isConnected } = useAppKitAccount();
   const { walletProvider } = useAppKitProvider("eip155");
+  const { chainId, switchNetwork } = useAppKitNetwork();
 
   const estimatedTokens = useMemo(() => {
     const value = Number(amount);
@@ -40,23 +42,6 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
       ? (value * tokenRate).toLocaleString("en-US", { maximumFractionDigits: 4 })
       : "0";
   }, [amount, rate]);
-
-  async function ensureAmoy(provider: BrowserProvider) {
-    if ((await provider.getNetwork()).chainId !== AMOY_CHAIN_ID) {
-      try {
-        await provider.send("wallet_switchEthereumChain", [{ chainId: "0x13882" }]);
-      } catch (error) {
-        if ((error as { code?: number }).code !== 4902) throw error;
-        await provider.send("wallet_addEthereumChain", [{
-          chainId: "0x13882",
-          chainName: "Polygon Amoy",
-          nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
-          rpcUrls: ["https://rpc-amoy.polygon.technology"],
-          blockExplorerUrls: ["https://amoy.polygonscan.com"]
-        }]);
-      }
-    }
-  }
 
   async function refreshSale() {
     setChecking(true);
@@ -125,9 +110,12 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
     let submittedHash = "";
     try {
       setLoading(true);
-      setMessage("Check your wallet and approve the transaction if prompted...");
+      if (Number(chainId) !== 80002) {
+        setMessage("Requesting MetaMask to switch to Polygon Amoy...");
+        await switchNetwork(networks[0]);
+      }
+      setMessage("Opening MetaMask transaction approval...");
       const provider = new BrowserProvider(walletProvider as any);
-      await ensureAmoy(provider);
       const signer = await provider.getSigner();
       const contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, signer);
       const tx = await contract.buyTokens({ value: parseEther(amount) });
