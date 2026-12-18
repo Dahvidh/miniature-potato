@@ -122,24 +122,33 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
       return;
     }
 
+    let submittedHash = "";
     try {
       setLoading(true);
+      setMessage("Check your wallet and approve the transaction if prompted...");
       const provider = new BrowserProvider(walletProvider as any);
       await ensureAmoy(provider);
       const signer = await provider.getSigner();
       const contract = new Contract(PRESALE_ADDRESS, PRESALE_ABI, signer);
       const tx = await contract.buyTokens({ value: parseEther(amount) });
-      setMessage("Transaction submitted. Waiting for confirmation...");
-      const receipt = await tx.wait();
+      submittedHash = tx.hash;
+      setTxHash(tx.hash);
+      setMessage("Transaction submitted. Waiting for Polygon Amoy confirmation...");
+      const receipt = await tx.wait(120000);
       if (receipt?.status === 1) {
-        setTxHash(tx.hash);
         setMessage("Purchase confirmed. Your RGLM has been sent to your connected wallet.");
       } else {
-        setMessage("The transaction was not successful. Check the transaction on Polygon Amoy.");
+        setMessage("The transaction did not succeed. Check the transaction on Polygon Amoy.");
       }
     } catch (error) {
-      const err = error as { shortMessage?: string; reason?: string; message?: string };
-      setMessage(err.shortMessage || err.reason || err.message || "Purchase failed. Please try again.");
+      const err = error as { code?: string; shortMessage?: string; reason?: string; message?: string };
+      if (submittedHash && (err.code === "TIMEOUT" || /timeout/i.test(err.message || ""))) {
+        setMessage("Your transaction was submitted, but confirmation is taking longer than expected. Check its status on Polygon Amoy before trying again.");
+      } else if (submittedHash) {
+        setMessage("Your transaction was submitted. Check its status on Polygon Amoy before trying again.");
+      } else {
+        setMessage(err.shortMessage || err.reason || err.message || "Purchase could not be submitted. Check your wallet before retrying.");
+      }
     } finally {
       setLoading(false);
       refreshSale();
