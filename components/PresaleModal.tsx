@@ -6,7 +6,7 @@ import { BrowserProvider, Contract, JsonRpcProvider, parseEther } from "ethers";
 import { useAppKit, useAppKitAccount, useAppKitProvider } from "@reown/appkit/react";
 import { Wallet, X, ArrowUpRight } from "lucide-react";
 
-const PRESALE_ADDRESS = "0xfe192ee4ace2d9848adb7f2aad874619ba410492";
+const PRESALE_ADDRESS = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
 const AMOY_CHAIN_ID = BigInt(80002);
 const PRESALE_ABI = [
   "function buyTokens() external payable",
