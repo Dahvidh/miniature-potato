@@ -194,15 +194,9 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
         <p className="mt-2 text-sm text-slate-300">
           Buy RGLM directly through the official presale contract on Polygon Amoy.
         </p>
-        <div className="mt-5 rounded-xl bg-black/30 border border-white/10 p-4 flex items-center justify-between">
-          <div>
-            <p className="text-xs text-slate-400">Presale rate</p>
-            <p className="text-white font-semibold">1 POL = {rate} RGLM</p>
-          </div>
-          <div className="text-right">
-            <p className="text-xs text-slate-400">Network</p>
-            <p className="text-white font-semibold">Polygon Amoy</p>
-          </div>
+        <div className="mt-5 rounded-xl bg-black/30 border border-white/10 p-4">
+          <p className="text-xs text-slate-400">Amount to receive</p>
+          <p className="mt-1 text-xl font-bold text-amber-300">{estimatedTokens} RGLM</p>
         </div>
         <form onSubmit={buyTokens} className="mt-5 space-y-3">
           <label className="block text-xs font-semibold text-slate-300">You pay (POL)</label>
@@ -216,10 +210,6 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
             placeholder="Amount in POL"
             className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
           />
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-400">Estimated RGLM</span>
-            <span className="font-bold text-amber-300">{estimatedTokens} RGLM</span>
-          </div>
           <button
             type="submit"
             disabled={loading || checking || !saleStatusKnown || !saleActive || saleClosed}
