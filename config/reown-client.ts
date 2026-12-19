@@ -16,6 +16,9 @@ export const appKit = createAppKit({
   networks,
   defaultNetwork: networks[0],
   metadata,
+  // Prefer universal links on mobile so installed wallets can open from
+  // external browsers. Desktop users retain extension and QR-code flows.
+  experimental_preferUniversalLinks: true,
   features: {
     analytics: false,
     email: false,
