@@ -122,20 +122,40 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
       submittedHash = tx.hash;
       setTxHash(tx.hash);
       setMessage("Transaction submitted. Waiting for Polygon Amoy confirmation...");
-      const receipt = await tx.wait(120000);
+      const receipt = await tx.wait(1, 120000);
       if (receipt?.status === 1) {
         setMessage("Purchase confirmed. Your RGLM has been sent to your connected wallet.");
       } else {
         setMessage("The transaction did not succeed. Check the transaction on Polygon Amoy.");
       }
     } catch (error) {
-      const err = error as { code?: string; shortMessage?: string; reason?: string; message?: string };
+      const err = error as {
+        code?: string;
+        shortMessage?: string;
+        reason?: string;
+        message?: string;
+        info?: { error?: { message?: string } };
+        error?: { message?: string };
+        data?: { message?: string };
+        cause?: { shortMessage?: string; message?: string };
+      };
+      console.error("RGLM presale purchase failed", error);
       if (submittedHash && (err.code === "TIMEOUT" || /timeout/i.test(err.message || ""))) {
         setMessage("Your transaction was submitted, but confirmation is taking longer than expected. Check its status on Polygon Amoy before trying again.");
       } else if (submittedHash) {
         setMessage("Your transaction was submitted. Check its status on Polygon Amoy before trying again.");
       } else {
-        setMessage(err.shortMessage || err.reason || err.message || "Purchase could not be submitted. Check your wallet before retrying.");
+        const detail = [
+          err.info?.error?.message,
+          err.error?.message,
+          err.data?.message,
+          err.cause?.shortMessage,
+          err.cause?.message,
+          err.reason,
+          err.message,
+          err.shortMessage,
+        ].find((value) => typeof value === "string" && value.length > 0);
+        setMessage(detail || "Purchase could not be submitted. Check your wallet before retrying.");
       }
     } finally {
       setLoading(false);
