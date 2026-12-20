@@ -9,7 +9,6 @@ const ADMIN = "0x89eAaE0B14B41e5b1AB631B076c3e1cAF185a18F";
 const TX_URL = "https://amoy.polygonscan.com/tx/";
 type Stats = { purchaseCount: number; totalPolRaised: string; totalRglmSold: string; uniqueBuyers: number; scannedFromBlock: number; scannedToBlock: number };
 type Purchase = { buyer: string; polPaid: string; rglmReceived: string; timestamp: number; blockNumber: number; txHash: string };
-declare global { interface Window { ethereum?: any } }
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<Stats | null>(null);
@@ -40,7 +39,7 @@ export default function DashboardPage() {
     setBusy(true); setError("");
     try {
       if (!window.ethereum) throw new Error("Open this dashboard in a browser with MetaMask or another injected wallet.");
-      const provider = new BrowserProvider(window.ethereum);
+      const provider = new BrowserProvider(window.ethereum as ConstructorParameters<typeof BrowserProvider>[0]);
       await provider.send("eth_requestAccounts", []);
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
