@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { unstable_cache } from "next/cache";
-import { Contract, Interface, JsonRpcProvider, getAddress, id, recoverMessageAddress, zeroPadValue, formatEther, formatUnits } from "ethers";
+import { Contract, Interface, JsonRpcProvider, getAddress, id, verifyMessage, zeroPadValue, formatEther, formatUnits } from "ethers";
 
 export const dynamic = "force-dynamic";
 
@@ -78,15 +77,15 @@ async function isAdminRequest(request: NextRequest) {
   const timestamp = request.headers.get("x-admin-timestamp");
   const signature = request.headers.get("x-admin-signature");
   if (!address || !timestamp || !signature) return false;
-  if (!/^\d{10,13}$/.test(timestamp)) return false;
+  if (!/^\\d{10,13}$/.test(timestamp)) return false;
   const numericTimestamp = Number(timestamp);
   const millis = timestamp.length === 10 ? numericTimestamp * 1000 : numericTimestamp;
   if (Math.abs(Date.now() - millis) > 5 * 60 * 1000) return false;
   try {
     const normalized = getAddress(address);
     if (normalized !== getAddress(ADMIN)) return false;
-    const message = `Regalium Presale Dashboard Admin Access\nAddress: ${normalized}\nTimestamp: ${timestamp}`;
-    return getAddress(await recoverMessageAddress(message, signature)) === getAddress(ADMIN);
+    const message = `Regalium Presale Dashboard Admin Access\\nAddress: ${normalized}\\nTimestamp: ${timestamp}`;
+    return getAddress(verifyMessage(message, signature)) === getAddress(ADMIN);
   } catch {
     return false;
   }
@@ -94,7 +93,7 @@ async function isAdminRequest(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const data = await getCachedScan();
+    const data = await scanPurchases();
     const totalPol = data.purchases.reduce((sum, item) => sum + Number(item.polPaid), 0);
     const totalRglm = data.purchases.reduce((sum, item) => sum + Number(item.rglmReceived), 0);
     const uniqueBuyers = new Set(data.purchases.map(item => item.buyer.toLowerCase())).size;
