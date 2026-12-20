@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { unstable_cache } from "next/cache";
 import { Contract, Interface, JsonRpcProvider, getAddress, id, recoverMessageAddress, zeroPadValue, formatEther, formatUnits } from "ethers";
 
 export const dynamic = "force-dynamic";
@@ -93,7 +94,7 @@ async function isAdminRequest(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const data = await scanPurchases();
+    const data = await getCachedScan();
     const totalPol = data.purchases.reduce((sum, item) => sum + Number(item.polPaid), 0);
     const totalRglm = data.purchases.reduce((sum, item) => sum + Number(item.rglmReceived), 0);
     const uniqueBuyers = new Set(data.purchases.map(item => item.buyer.toLowerCase())).size;
