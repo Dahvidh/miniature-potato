@@ -84,7 +84,7 @@ async function isAdminRequest(request: NextRequest) {
   try {
     const normalized = getAddress(address);
     if (normalized !== getAddress(ADMIN)) return false;
-    const message = `Regalium Presale Dashboard Admin Access\\nAddress: ${normalized}\\nTimestamp: ${timestamp}`;
+    const message = `Regalium Presale Dashboard Admin Access\nAddress: ${normalized}\nTimestamp: ${timestamp}`;
     return getAddress(verifyMessage(message, signature)) === getAddress(ADMIN);
   } catch {
     return false;
