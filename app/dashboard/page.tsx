@@ -38,8 +38,11 @@ export default function DashboardPage() {
   async function connectAdmin() {
     setBusy(true); setError("");
     try {
-      if (!window.ethereum) throw new Error("Open this dashboard in a browser with MetaMask or another injected wallet.");
-      const provider = new BrowserProvider(window.ethereum as ConstructorParameters<typeof BrowserProvider>[0]);
+      const injectedProvider = window.ethereum;
+      if (!injectedProvider || typeof injectedProvider !== "object" || !("request" in injectedProvider) || typeof injectedProvider.request !== "function") {
+        throw new Error("Open this dashboard in a browser with MetaMask or another injected wallet.");
+      }
+      const provider = new BrowserProvider(injectedProvider as unknown as ConstructorParameters<typeof BrowserProvider>[0]);
       await provider.send("eth_requestAccounts", []);
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
