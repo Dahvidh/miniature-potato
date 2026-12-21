@@ -66,7 +66,7 @@ export default function DashboardPage() {
   }
 
   async function refresh() {
-    if (adminReady && window.ethereum) return connectAdmin();
+    if (adminReady && isConnected && walletProvider) return connectAdmin();
     return load();
   }
 
