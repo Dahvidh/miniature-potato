@@ -1,9 +1,9 @@
 import { Send, MessageCircle, X, ArrowUpRight } from "lucide-react";
 
 const socials = [
-  { name: "X", href: "https://x.com/officialregaliumtokens", Icon: X, handle: "@officialregaliumtokens" },
-  { name: "Telegram", href: "https://t.me/regaliumtokens", Icon: Send, handle: "t.me/regaliumtokens" },
-  { name: "Discord", href: "https://discord.gg/regaliumtokens", Icon: MessageCircle, handle: "Join the server" },
+  { name: "X", href: "https://x.com/rglmofficial", Icon: X, handle: "@rglmofficial" },
+  { name: "Telegram", href: "https://t.me/RGLMOfficial", Icon: Send, handle: "t.me/RGLMOfficial" },
+  { name: "Discord", href: "https://discord.gg/5cP6xxtzX", Icon: MessageCircle, handle: "Join the server" },
 ];
 
 export function TrailerSection() {
