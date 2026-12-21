@@ -3,7 +3,7 @@ import { Contract, Interface, JsonRpcProvider, getAddress, id, verifyMessage, ze
 
 export const dynamic = "force-dynamic";
 
-const RPC_URL = process.env.POLYGON_AMOY_RPC_URL || "https://rpc-amoy.polygon.technology";
+const RPC_URL = process.env.POLYGON_AMOY_RPC_URL || "https://polygon-amoy.drpc.org";
 const TOKEN = "0xd3e8A81FABd94ee18BC55a911346822A301A9a0b";
 const PRESALE = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
 const ADMIN = "0x89eAaE0B14B41e5b1AB631B076c3e1cAF185a18F";
@@ -77,14 +77,14 @@ async function isAdminRequest(request: NextRequest) {
   const timestamp = request.headers.get("x-admin-timestamp");
   const signature = request.headers.get("x-admin-signature");
   if (!address || !timestamp || !signature) return false;
-  if (!/^\d{10,13}$/.test(timestamp)) return false;
+  if (!/^\\d{10,13}$/.test(timestamp)) return false;
   const numericTimestamp = Number(timestamp);
   const millis = timestamp.length === 10 ? numericTimestamp * 1000 : numericTimestamp;
   if (Math.abs(Date.now() - millis) > 5 * 60 * 1000) return false;
   try {
     const normalized = getAddress(address);
     if (normalized !== getAddress(ADMIN)) return false;
-    const message = `Regalium Presale Dashboard Admin Access\nAddress: ${normalized}\nTimestamp: ${timestamp}`;
+    const message = `Regalium Presale Dashboard Admin Access\\nAddress: ${normalized}\\nTimestamp: ${timestamp}`;
     return getAddress(verifyMessage(message, signature)) === getAddress(ADMIN);
   } catch {
     return false;
