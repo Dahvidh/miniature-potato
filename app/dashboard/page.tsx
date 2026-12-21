@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { BrowserProvider } from "ethers";
+import { useAppKit, useAppKitAccount, useAppKitProvider } from "@reown/appkit/react";
+import "@/config/reown-client";
 import { ArrowLeft, Download, ExternalLink, LockKeyhole, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 
@@ -11,6 +13,9 @@ type Stats = { purchaseCount: number; totalPolRaised: string; totalRglmSold: str
 type Purchase = { buyer: string; polPaid: string; rglmReceived: string; timestamp: number; blockNumber: number; txHash: string };
 
 export default function DashboardPage() {
+  const { open } = useAppKit();
+  const { isConnected } = useAppKitAccount();
+  const { walletProvider } = useAppKitProvider("eip155");
   const [stats, setStats] = useState<Stats | null>(null);
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [account, setAccount] = useState("");
@@ -38,12 +43,11 @@ export default function DashboardPage() {
   async function connectAdmin() {
     setBusy(true); setError("");
     try {
-      const injectedProvider = window.ethereum;
-      if (!injectedProvider || typeof injectedProvider !== "object" || !("request" in injectedProvider) || typeof injectedProvider.request !== "function") {
-        throw new Error("Open this dashboard in a browser with MetaMask or another injected wallet.");
+      if (!isConnected || !walletProvider) {
+        await open({ view: "Connect" });
+        return;
       }
-      const provider = new BrowserProvider(injectedProvider as unknown as ConstructorParameters<typeof BrowserProvider>[0]);
-      await provider.send("eth_requestAccounts", []);
+      const provider = new BrowserProvider(walletProvider as ConstructorParameters<typeof BrowserProvider>[0]);
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
       if (address.toLowerCase() !== ADMIN.toLowerCase()) throw new Error("This wallet is not the authorised Regalium treasury wallet.");
@@ -105,9 +109,9 @@ export default function DashboardPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <div className="mt-1 text-amber-300"><LockKeyhole size={20}/></div>
-              <div><h2 className="font-display text-xl font-semibold">Administrator access</h2><p className="mt-1 max-w-2xl text-sm text-slate-400">Detailed buyer records are restricted to the authorised treasury wallet. Sign a one-time verification message; no private key is shared with this website.</p></div>
+              <div><h2 className="font-display text-xl font-semibold">Administrator access</h2><p className="mt-1 max-w-2xl text-sm text-slate-400">Detailed buyer records are restricted to the authorised treasury wallet. Connect from MetaMask or another supported wallet app, then sign a one-time verification message. Your private key is never shared.</p></div>
             </div>
-            {!adminReady ? <button onClick={() => void connectAdmin()} disabled={busy} className="inline-flex shrink-0 items-center justify-center gap-2 bg-amber-300 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-200 disabled:opacity-50"><Wallet size={16}/>{busy ? "VERIFYING…" : "Verify admin wallet"}</button> :
+            {!adminReady ? <button onClick={() => void connectAdmin()} disabled={busy} className="inline-flex shrink-0 items-center justify-center gap-2 bg-amber-300 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-200 disabled:opacity-50"><Wallet size={16}/>{busy ? "CONNECTING…" : isConnected ? "Sign admin verification" : "Connect admin wallet"}</button> :
               <div className="flex flex-wrap items-center gap-3"><span className="inline-flex items-center gap-2 text-xs text-emerald-300"><ShieldCheck size={16}/> Admin verified</span><button onClick={exportCsv} className="inline-flex items-center gap-2 border border-amber-300/40 px-4 py-3 text-sm text-amber-200 hover:bg-amber-300/10"><Download size={16}/> Export CSV</button></div>}
           </div>
           {adminReady && <p className="mt-3 break-all text-xs text-slate-500">Authorised: {account}</p>}
