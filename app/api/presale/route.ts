@@ -1,74 +1,115 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Contract, Interface, JsonRpcProvider, getAddress, id, verifyMessage, zeroPadValue, formatEther, formatUnits } from "ethers";
+import { getAddress, verifyMessage, formatEther, formatUnits } from "ethers";
 
 export const dynamic = "force-dynamic";
 
-const RPC_URL = process.env.POLYGON_AMOY_RPC_URL || "https://polygon-amoy.drpc.org";
 const TOKEN = "0xd3e8A81FABd94ee18BC55a911346822A301A9a0b";
 const PRESALE = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
 const ADMIN = "0x89eAaE0B14B41e5b1AB631B076c3e1cAF185a18F";
 const START_BLOCK = 55870224;
-const CHUNK_SIZE = 1500;
+const END_BLOCK = 999999999;
+const PAGE_SIZE = 1000;
+const MAX_PAGES = 10;
 const CACHE_MS = 45_000;
-const transferTopic = id("Transfer(address,address,uint256)");
-const tokenInterface = new Interface(["event Transfer(address indexed from,address indexed to,uint256 value)"]);
+const API_URL = "https://api.etherscan.io/v2/api";
 
 type Purchase = { buyer: string; polPaid: string; rglmReceived: string; timestamp: number; blockNumber: number; txHash: string };
+type ApiRow = Record<string, string>;
+type ApiResponse = { status: string; message: string; result: ApiRow[] | string };
 let cache: { at: number; purchases: Purchase[]; scannedTo: number } | null = null;
+
+async function fetchAll(action: "txlist" | "tokentx", extra: Record<string, string>) {
+  const apiKey = process.env.ETHERSCAN_API_KEY;
+  if (!apiKey) throw new Error("Missing ETHERSCAN_API_KEY environment variable");
+
+  const rows: ApiRow[] = [];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const params = new URLSearchParams({
+      chainid: "80002",
+      module: "account",
+      action,
+      startblock: String(START_BLOCK),
+      endblock: String(END_BLOCK),
+      page: String(page),
+      offset: String(PAGE_SIZE),
+      sort: "asc",
+      ...extra,
+      apikey: apiKey,
+    });
+    const response = await fetch(`${API_URL}?${params.toString()}`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Etherscan API HTTP error: ${response.status}`);
+    const body = await response.json() as ApiResponse;
+
+    if (body.status === "0") {
+      if (Array.isArray(body.result) && body.result.length === 0) break;
+      if (body.message?.toLowerCase().includes("no transactions found")) break;
+      throw new Error(`Etherscan API error for ${action}: ${String(body.result)}`);
+    }
+    if (body.status !== "1" || !Array.isArray(body.result)) {
+      throw new Error(`Unexpected Etherscan API response for ${action}`);
+    }
+
+    rows.push(...body.result);
+    if (body.result.length < PAGE_SIZE) return rows;
+  }
+
+  if (rows.length >= PAGE_SIZE * MAX_PAGES) {
+    throw new Error(`Etherscan ${action} history reached the 10,000-record page limit`);
+  }
+  return rows;
+}
 
 async function scanPurchases() {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache;
-  const provider = new JsonRpcProvider(RPC_URL, { name: "polygon-amoy", chainId: 80002 }, { staticNetwork: true });
-  const latest = await provider.getBlockNumber();
-  const fromTopic = zeroPadValue(getAddress(PRESALE), 32);
-  const logs = [];
-  for (let from = START_BLOCK; from <= latest; from += CHUNK_SIZE) {
-    const to = Math.min(from + CHUNK_SIZE - 1, latest);
-    const batch = await provider.getLogs({
-      address: TOKEN,
-      fromBlock: from,
-      toBlock: to,
-      topics: [transferTopic, fromTopic],
-    });
-    logs.push(...batch);
+
+  const [transactions, transfers] = await Promise.all([
+    fetchAll("txlist", { address: PRESALE }),
+    fetchAll("tokentx", { address: PRESALE, contractaddress: TOKEN }),
+  ]);
+
+  const transfersByHash = new Map<string, ApiRow[]>();
+  for (const transfer of transfers) {
+    if (transfer.contractAddress?.toLowerCase() !== TOKEN.toLowerCase()) continue;
+    if (transfer.from?.toLowerCase() !== PRESALE.toLowerCase()) continue;
+    const hash = transfer.hash?.toLowerCase();
+    if (!hash) continue;
+    const list = transfersByHash.get(hash) || [];
+    list.push(transfer);
+    transfersByHash.set(hash, list);
   }
 
-  const grouped = new Map<string, { buyer: string; rglmRaw: bigint; blockNumber: number }>();
-  for (const log of logs) {
-    const parsed = tokenInterface.parseLog(log);
-    if (!parsed) continue;
-    const buyer = getAddress(parsed.args.to as string);
-    const hash = log.transactionHash.toLowerCase();
-    const current = grouped.get(hash) || { buyer, rglmRaw: 0n, blockNumber: log.blockNumber };
-    current.rglmRaw += parsed.args.value as bigint;
-    grouped.set(hash, current);
-  }
-
-  const entries = [...grouped.entries()];
   const purchases: Purchase[] = [];
-  const concurrency = 6;
-  for (let i = 0; i < entries.length; i += concurrency) {
-    const batch = entries.slice(i, i + concurrency);
-    const verified = await Promise.all(batch.map(async ([txHash, item]) => {
-      const [tx, receipt, block] = await Promise.all([
-        provider.getTransaction(txHash),
-        provider.getTransactionReceipt(txHash),
-        provider.getBlock(item.blockNumber),
-      ]);
-      if (!tx || !receipt || receipt.status !== 1 || !tx.to || getAddress(tx.to) !== getAddress(PRESALE) || tx.value <= 0n) return null;
-      return {
-        buyer: getAddress(tx.from),
-        polPaid: formatEther(tx.value),
-        rglmReceived: formatUnits(item.rglmRaw, 18),
-        timestamp: block?.timestamp || 0,
-        blockNumber: item.blockNumber,
-        txHash,
-      } satisfies Purchase;
-    }));
-    purchases.push(...verified.filter((item): item is Purchase => item !== null));
+  for (const tx of transactions) {
+    const txHash = tx.hash?.toLowerCase();
+    if (!txHash || tx.to?.toLowerCase() !== PRESALE.toLowerCase()) continue;
+    if (tx.isError !== "0" || tx.txreceipt_status === "0") continue;
+
+    const value = BigInt(tx.value || "0");
+    if (value <= 0n) continue;
+    const buyer = getAddress(tx.from);
+    const matchingTransfers = (transfersByHash.get(txHash) || [])
+      .filter(transfer => transfer.to?.toLowerCase() === buyer.toLowerCase());
+    if (matchingTransfers.length === 0) continue;
+
+    const decimals = Number(matchingTransfers[0].tokenDecimal || "18");
+    if (!Number.isInteger(decimals) || decimals < 0 || decimals > 36) {
+      throw new Error(`Invalid token decimals for transaction ${txHash}`);
+    }
+    const rglmRaw = matchingTransfers.reduce((sum, transfer) => sum + BigInt(transfer.value || "0"), 0n);
+
+    purchases.push({
+      buyer,
+      polPaid: formatEther(value),
+      rglmReceived: formatUnits(rglmRaw, decimals),
+      timestamp: Number(tx.timeStamp || 0),
+      blockNumber: Number(tx.blockNumber || 0),
+      txHash,
+    });
   }
+
   purchases.sort((a, b) => a.blockNumber - b.blockNumber);
-  cache = { at: Date.now(), purchases, scannedTo: latest };
+  const latestBlock = Math.max(START_BLOCK, ...transactions.map(tx => Number(tx.blockNumber || 0)));
+  cache = { at: Date.now(), purchases, scannedTo: latestBlock };
   return cache;
 }
 
