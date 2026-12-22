@@ -22,7 +22,7 @@ export default function WhitepaperPage() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2 font-display text-xl" aria-label="Regalium Tokens home">
             <img src="/regalium-mark.svg" alt="" width="36" height="36" className="w-9 h-9 object-contain" />
-            Regalium Tokens <span className="text-amber-300">RGLM</span>
+            Regalium Tokens
           </Link>
           <Link href="/" className="text-sm text-slate-300 hover:text-amber-300">Back to Regalium Tokens</Link>
         </div>
