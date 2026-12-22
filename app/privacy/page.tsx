@@ -30,7 +30,6 @@ export default function PrivacyPage() {
           <div className="mt-12 space-y-9">
             {sections.map((section) => <section key={section.title}><h2 className="font-display text-xl font-semibold text-white">{section.title}</h2><div className="mt-3 text-sm leading-7 text-slate-400">{section.body}</div></section>)}
           </div>
-          <p className="mt-12 border-t border-white/10 pt-6 text-xs leading-6 text-slate-500">This policy is a general description of current project practices. It should be reviewed and updated if the project adds accounts, analytics, payments, new integrations, or other data-processing features.</p>
           <a href="/terms" className="mt-8 inline-flex text-sm text-amber-300 underline underline-offset-4">Read the Terms of Service</a>
         </article>
       </main>
