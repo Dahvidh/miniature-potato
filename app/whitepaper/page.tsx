@@ -78,6 +78,23 @@ export default function WhitepaperPage() {
           <Section id="roadmap" title="6. Development Direction">
             <p>Regalium Tokens' development direction is to expand playable experiences, connect token utility to real product features, and grow the gaming ecosystem and player community.</p>
           </Section>
+          <Section id="global-adoption" title="7. Global Adoption & Gaming Ecosystem Expansion">
+            <p>Regalium Tokens aims to establish a globally accessible gaming ecosystem that connects players, game developers, gaming platforms and communities through practical digital token utility.</p>
+            <p>Our ambition extends beyond blockchain gaming and GameFi. We aim to explore opportunities across the wider gaming industry, making RGLM relevant to supported gaming experiences and communities wherever meaningful integrations can be developed.</p>
+            <h3 className="text-lg font-semibold text-white">Global Adoption Strategy</h3>
+            <ol className="list-decimal pl-6 space-y-2">
+              <li><strong className="text-white">International Reach:</strong> Build an ecosystem capable of attracting players and gaming communities across international markets.</li>
+              <li><strong className="text-white">Wider Gaming Integration:</strong> Explore integrations with both blockchain-based and traditional gaming experiences, subject to technical feasibility and the requirements of individual platforms.</li>
+              <li><strong className="text-white">Player Utility:</strong> Connect RGLM to practical gaming activities, including eligible gameplay rewards, supported in-game features and tournaments.</li>
+              <li><strong className="text-white">Industry Collaboration:</strong> Pursue opportunities to work with game developers, publishers, gaming platforms, tournament organisers and other relevant industry participants.</li>
+              <li><strong className="text-white">Community Expansion:</strong> Encourage participation through accessible gaming experiences, community initiatives and meaningful ecosystem engagement.</li>
+              <li><strong className="text-white">Sustainable Adoption:</strong> Prioritise real player participation, useful token applications and long-term ecosystem development over speculative growth.</li>
+            </ol>
+            <h3 className="text-lg font-semibold text-white">Long-Term Vision</h3>
+            <p>Regalium's long-term vision is to grow beyond a standalone gaming token into a recognised digital reward and utility asset within an expanding network of supported gaming experiences.</p>
+            <p>By exploring opportunities across the wider gaming industry, Regalium aims to connect blockchain technology with the broader gaming community while maintaining a practical approach to integration, accessibility and utility.</p>
+            <p>The pace and extent of adoption will depend on product development, technical feasibility, partnerships, platform requirements, player demand and market conditions. Global adoption and future integrations are objectives, not guaranteed outcomes.</p>
+          </Section>
         </div>
         <div className="mt-14 border-t border-white/10 pt-8 flex flex-wrap gap-5 text-sm">
           <Link href="/" className="text-amber-300 hover:underline">Return to Regalium Tokens</Link>
