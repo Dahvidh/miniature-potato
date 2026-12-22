@@ -10,7 +10,7 @@ export function TrailerSection() {
   return (
     <section id="trailer" className="bg-[#101B29] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end lg:gap-24">
-        <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> OFFICIAL CHANNELS</p><h2 className="font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">Follow Regalium Tokens.</h2><p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">Official announcements, community discussions and project updates.</p></div>
+        <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> OFFICIAL CHANNELS</p><h2 className="font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">Follow Regalium Tokens.</h2><p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">Official announcements, community discussions and RGLM updates.</p></div>
         <div className="divide-y divide-white/15 border-y border-white/15">
           {socials.map(({ name, href, Icon, handle }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Visit Regalium Tokens on ${name}`} className="group flex items-center gap-5 py-6 transition-colors duration-300 hover:text-amber-300">
             <Icon className="h-6 w-6 shrink-0 text-amber-300" strokeWidth={1.6} />
