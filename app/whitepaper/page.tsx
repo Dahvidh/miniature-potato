@@ -76,7 +76,7 @@ export default function WhitepaperPage() {
             </ul>
           </Section>
           <Section id="roadmap" title="6. Development Direction">
-            <p>Regalium Tokens' development direction is to expand playable experiences, connect token utility to real product features, and grow the game store and player community. Release timing and feature availability should be confirmed through official project updates.</p>
+            <p>Regalium Tokens' development direction is to expand playable experiences, connect token utility to real product features, and grow the game store and player community.</p>
           </Section>
         </div>
         <div className="mt-14 border-t border-white/10 pt-8 flex flex-wrap gap-5 text-sm">
