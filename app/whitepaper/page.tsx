@@ -59,7 +59,7 @@ export default function WhitepaperPage() {
             </div>
           </Section>
           <Section id="presale" title="4. Presale & Network Status">
-            <p>The repository documents a presale quote of 1 POL for 2 RGLM. The currently published contract addresses are on Polygon Amoy, a test network. Testnet tokens and testnet POL are not mainnet assets and should not be represented as having a market value.</p>
+            <p>The repository documents a presale quote of 1 POL for 2 RGLM. The currently published contract addresses are on Polygon Amoy, a test network, and testnet RGLM and testnet POL do not have real market value.</p>
             <p>Presale participation is subject to the sale contract's on-chain active/closed state, available inventory, wallet compatibility and network configuration.</p>
             <div className="rounded-xl bg-white/5 border border-white/10 p-4 text-sm break-all space-y-3">
               <p><span className="text-slate-400">RGLM token:</span><br/><a className="text-amber-300 hover:underline" href={`https://amoy.polygonscan.com/token/${tokenAddress}`} target="_blank" rel="noreferrer">{tokenAddress}</a></p>
