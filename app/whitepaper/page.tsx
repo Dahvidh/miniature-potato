@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-const tokenAddress = "0x3772127AcBD138f86fabcb2341860956b9190346";
-const presaleAddress = "0xfe192ee4ace2d9848adb7f2aad874619ba410492";
+const tokenAddress = "0xd3e8A81FABd94ee18BC55a911346822A301A9a0b";
+const presaleAddress = "0x2bFC8a95276217d933103933fceA120B1306c4b6";
 
 export const metadata = {
   title: "RGLM Whitepaper | Regalium Tokens",
@@ -59,7 +59,7 @@ export default function WhitepaperPage() {
               <div className="rounded-xl bg-white/5 p-4"><p className="text-2xl font-display text-amber-300">40%</p><p className="text-sm text-slate-300">Game Store allocation — 40,000,000 RGLM</p></div>
               <div className="rounded-xl bg-white/5 p-4"><p className="text-2xl font-display text-amber-300">20%</p><p className="text-sm text-slate-300">Presale allocation — 20,000,000 RGLM</p></div>
             </div>
-            <p>The interface reflects the allocation model; vesting, release schedules and actual circulating supply must be verified against the deployed token and vesting contracts before being treated as final on-chain facts.</p>
+            <p>The published team allocation is scheduled to vest over four years, with a one-year cliff. This describes the project’s tokenomics schedule; it should not be treated as proof that the full vesting schedule is enforced on-chain unless the relevant vesting contract and beneficiary schedule are independently verified. Actual circulating supply should likewise be checked against on-chain records.</p>
           </Section>
           <Section id="presale" title="4. Presale & Network Status">
             <p>The repository documents a presale quote of 1 POL for 2 RGLM. The currently published contract addresses are on Polygon Amoy, a test network. Testnet tokens and testnet POL are not mainnet assets and should not be represented as having a market value.</p>
