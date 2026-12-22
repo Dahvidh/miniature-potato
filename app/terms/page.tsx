@@ -27,7 +27,7 @@ export default function TermsPage() {
           <p className="text-xs font-bold uppercase tracking-[.24em] text-amber-300">Regalium Tokens · RGLM</p>
           <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">Terms of Service</h1>
           <p className="mt-4 text-sm text-slate-500">Last updated: December 22, 2026</p>
-          <p className="mt-8 max-w-3xl text-base leading-8 text-slate-300">These terms explain the conditions for accessing the Regalium Tokens website and related project features. They are written for an independently operated individual project and do not identify a company or disclose the operator’s private details.</p>
+          <p className="mt-8 max-w-3xl text-base leading-8 text-slate-300">These terms explain the conditions for accessing the Regalium Tokens website and related project features.</p>
           <div className="mt-12 space-y-9">
             {sections.map((section) => <section key={section.title}><h2 className="font-display text-xl font-semibold text-white">{section.title}</h2><div className="mt-3 text-sm leading-7 text-slate-400">{section.body}</div></section>)}
           </div>
