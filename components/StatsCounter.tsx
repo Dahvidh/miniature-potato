@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const allocations = [
   { label: "Team allocation", target: 40, color: "bg-amber-300" },
-  { label: "Game store allocation", target: 40, color: "bg-slate-300" },
+  { label: "Game integration allocation", target: 40, color: "bg-slate-300" },
   { label: "Presale allocation", target: 20, color: "bg-sky-300" },
 ];
 
@@ -38,7 +38,7 @@ export function StatsCounter() {
         <div>
           <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> RGLM TOKENOMICS</p>
           <h2 className="font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">A fixed supply.<br /><span className="text-amber-300">Clear allocation.</span></h2>
-          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">RGLM has a fixed supply of 100 million tokens. The allocation is divided between the team, game store and presale.</p>
+          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">RGLM has a fixed supply of 100 million tokens. The allocation is divided between the team, game integration and presale.</p>
         </div>
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-8">
