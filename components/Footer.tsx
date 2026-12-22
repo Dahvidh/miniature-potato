@@ -11,7 +11,7 @@ export function Footer() {
           <div><h4 className="mb-4 text-[10px] font-bold uppercase tracking-[.2em] text-white/45">Explore</h4><ul className="space-y-3 text-slate-300"><li><a href="/#ecosystem" className={linkClass}>Ecosystem</a></li><li><a href="/#stats" className={linkClass}>Tokenomics</a></li><li><a href="/#lore" className={linkClass}>Development</a></li></ul></div>
           <div><h4 className="mb-4 text-[10px] font-bold uppercase tracking-[.2em] text-white/45">Community</h4><ul className="space-y-3 text-slate-300"><li><a href="https://x.com/rglmofficial" target="_blank" rel="noreferrer" className={linkClass}>X / Twitter</a></li><li><a href="https://t.me/RGLMOfficial" target="_blank" rel="noreferrer" className={linkClass}>Telegram</a></li><li><a href="https://discord.gg/5cP6xxtzX" target="_blank" rel="noreferrer" className={linkClass}>Discord</a></li></ul></div>
         </div>
-        <div className="flex flex-col gap-3 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Regalium Tokens. All rights reserved.</p><p>RGLM · Polygon Amoy testnet</p></div>
+        <div className="flex flex-col gap-3 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Regalium Tokens. All rights reserved.</p></div>
       </div>
     </footer>
   );
