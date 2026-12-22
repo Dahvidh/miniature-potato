@@ -28,7 +28,7 @@ export default function WhitepaperPage() {
         </div>
       </header>
       <article className="max-w-4xl mx-auto px-5 py-16 sm:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">RGLM · RGLM Whitepaper</p>
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">RGLM · WHITEPAPER</p>
         <h1 className="mt-4 font-display text-4xl sm:text-6xl">Regalium Tokens: The RGLM Whitepaper</h1>
         <p className="mt-6 text-lg leading-8 text-slate-300">Regalium Tokens is a player-powered gaming ecosystem. RGLM is designed as its utility token, connecting supported game experiences, player incentives and the ecosystem economy.</p>
 
@@ -40,7 +40,7 @@ export default function WhitepaperPage() {
 
         <div className="mt-14 space-y-10">
           <Section id="overview" title="1. RGLM Overview">
-            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The RGLM direction is to make RGLM useful across supported Regalium Tokens experiences rather than position it as a token with no product context.</p>
+            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The development direction is to make RGLM useful across supported Regalium Tokens experiences rather than position it as a token with no product context.</p>
           </Section>
           <Section id="utility" title="2. RGLM Utility">
             <ul className="list-disc pl-6 space-y-2">
