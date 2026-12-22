@@ -28,7 +28,7 @@ export default function WhitepaperPage() {
         </div>
       </header>
       <article className="max-w-4xl mx-auto px-5 py-16 sm:py-24">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">RGLM · Project Whitepaper</p>
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">RGLM · RGLM Whitepaper</p>
         <h1 className="mt-4 font-display text-4xl sm:text-6xl">Regalium Tokens: The RGLM Whitepaper</h1>
         <p className="mt-6 text-lg leading-8 text-slate-300">Regalium Tokens is a player-powered gaming ecosystem. RGLM is designed as its utility token, connecting supported game experiences, player incentives and the ecosystem economy.</p>
 
@@ -39,8 +39,8 @@ export default function WhitepaperPage() {
         </div>
 
         <div className="mt-14 space-y-10">
-          <Section id="overview" title="1. Project Overview">
-            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The project direction is to make RGLM useful across supported Regalium Tokens experiences rather than position it as a token with no product context.</p>
+          <Section id="overview" title="1. RGLM Overview">
+            <p>Regalium Tokens aims to bring together games, competitive play and token-enabled utility in one player-focused ecosystem. The RGLM direction is to make RGLM useful across supported Regalium Tokens experiences rather than position it as a token with no product context.</p>
           </Section>
           <Section id="utility" title="2. RGLM Utility">
             <ul className="list-disc pl-6 space-y-2">
@@ -51,7 +51,7 @@ export default function WhitepaperPage() {
             <p>Utility is dependent on actual product implementation. Holding RGLM does not by itself guarantee rewards, income, governance rights, or access to every game.</p>
           </Section>
           <Section id="token-distribution" title="3. Token Supply & Distribution">
-            <p>Regalium Tokens' published token model uses a fixed total supply of 100,000,000 RGLM. The current allocation breakdown shown in the project interface is:</p>
+            <p>Regalium Tokens' published token model uses a fixed total supply of 100,000,000 RGLM. The current allocation breakdown shown in the RGLM interface is:</p>
             <div id="allocation" className="grid sm:grid-cols-3 gap-3 scroll-mt-24">
               <div className="rounded-xl bg-white/5 p-4"><p className="text-2xl font-display text-amber-300">40%</p><p className="text-sm text-slate-300">Team allocation — 40,000,000 RGLM</p></div>
               <div className="rounded-xl bg-white/5 p-4"><p className="text-2xl font-display text-amber-300">40%</p><p className="text-sm text-slate-300">Game integration allocation — 40,000,000 RGLM</p></div>
