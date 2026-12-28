@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — PRESALE PROVIDER
-// Provides shared presale state and data access.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  PRESALE PROVIDER
+  Provides shared presale state and data access.
+*/
 "use client";
 
 import { createContext, useContext, useState } from "react";
