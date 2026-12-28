@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — PRESALE PROVIDER
+// Provides shared presale state and data access.
+// ============================================================
 "use client";
 
 import { createContext, useContext, useState } from "react";
