@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — WORK-IN-PROGRESS MARQUEE
-// Displays the work-in-progress announcement marquee.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  WORK-IN-PROGRESS MARQUEE
+  Displays the work-in-progress announcement marquee.
+*/
 const steps = [
   { number: "01", title: "Get RGLM", detail: "RGLM is a GameFi, withdrawable gameplay rewards token built on Polygon. Connect your wallet to buy RGLM. The current deployment is on the Polygon Amoy test network." },
   { number: "02", title: "Earn it in supported games", detail: "The plan is to bring RGLM into games and drive widespread adoption globally." },
