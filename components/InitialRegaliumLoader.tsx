@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — INITIAL LOADER
+// Initial loading experience shown during app startup.
+// ============================================================
 "use client";
 
 import { useEffect, useState } from "react";
