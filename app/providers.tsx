@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — APPLICATION PROVIDERS
+// Mounts shared application-level providers.
+// ============================================================
 "use client";
 
 // Initialise Reown AppKit once at the application root so its wallet
