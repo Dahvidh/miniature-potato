@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — PRESALE API ROUTE
+// Handles server-side presale data and API responses.
+// ============================================================
 import { NextRequest, NextResponse } from "next/server";
 import { getAddress, verifyMessage, formatEther, formatUnits } from "ethers";
 
