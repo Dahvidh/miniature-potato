@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — ROOT APPLICATION LAYOUT
+// Defines the document shell, metadata, and global providers.
+// ============================================================
 import type { Metadata } from "next";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
 import { AppProviders } from "./providers";
