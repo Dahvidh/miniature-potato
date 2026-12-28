@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — REOWN CLIENT CONFIGURATION
-// Configures the client-side Reown wallet integration.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  REOWN CLIENT CONFIGURATION
+  Configures the client-side Reown wallet integration.
+*/
 import { createAppKit } from "@reown/appkit/react";
 import { ethersAdapter, networks, projectId } from "@/config/reown";
 
