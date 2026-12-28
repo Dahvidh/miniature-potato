@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — PRESALE API ROUTE
-// Handles server-side presale data and API responses.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  PRESALE API ROUTE
+  Handles server-side presale data and API responses.
+*/
 import { NextRequest, NextResponse } from "next/server";
 import { getAddress, verifyMessage, formatEther, formatUnits } from "ethers";
 
