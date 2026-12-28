@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — SITE FOOTER
-// Renders footer navigation and project information.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  SITE FOOTER
+  Renders footer navigation and project information.
+*/
 import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
