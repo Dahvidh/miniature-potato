@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — WALLET CONNECTION CONTROL
+// Renders wallet connection and account controls.
+// ============================================================
 "use client";
 
 import { useState } from "react";
