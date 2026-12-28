@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — HOME PAGE
-// Entry route for the Regalium website.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  HOME PAGE
+  Entry route for the Regalium website.
+*/
 import { Navbar } from "@/components/Navbar";
 import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
 import { WipMarquee } from "@/components/WipMarquee";
