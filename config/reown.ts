@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — REOWN CONFIGURATION
+// Central configuration for the Reown wallet connection setup.
+// ============================================================
 import { EthersAdapter } from "@reown/appkit-adapter-ethers";
 import { polygonAmoy } from "@reown/appkit/networks";
 import type { AppKitNetwork } from "@reown/appkit/networks";
