@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — STATISTICS COUNTER
+// Displays animated or live project statistics.
+// ============================================================
 "use client";
 
 import { useEffect, useRef, useState } from "react";
