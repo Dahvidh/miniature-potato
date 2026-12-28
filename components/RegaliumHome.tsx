@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — HOME PAGE COMPOSITION
-// Composes the homepage sections and primary site experience.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  HOME PAGE COMPOSITION
+  Composes the homepage sections and primary site experience.
+*/
 "use client";
 import {useState} from "react";
 import {motion} from "framer-motion";
