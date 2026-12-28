@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — NAVIGATION
+// Site navigation, responsive menu, and wallet entry point.
+// ============================================================
 "use client";
 
 import { useState } from "react";
