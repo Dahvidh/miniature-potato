@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — LEGACY HERO COMPONENT
+// Legacy hero component retained in the codebase.
+// ============================================================
 "use client";
 
 import { useOpenPresale } from "@/components/PresaleProvider";
