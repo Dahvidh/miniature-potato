@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — TERMS PAGE
+// Presents the site's terms and conditions.
+// ============================================================
 "use client";
 
 import { Footer } from "@/components/Footer";
