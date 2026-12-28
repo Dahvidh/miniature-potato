@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — WALLET CONNECTION CONTROL
-// Renders wallet connection and account controls.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  WALLET CONNECTION CONTROL
+  Renders wallet connection and account controls.
+*/
 "use client";
 
 import { useState } from "react";
