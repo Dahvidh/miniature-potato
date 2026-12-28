@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — PRIVACY PAGE
+// Presents the site's privacy information.
+// ============================================================
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
