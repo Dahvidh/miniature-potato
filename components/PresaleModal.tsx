@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — PRESALE MODAL
+// Displays the presale purchase interface and transaction flow.
+// ============================================================
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
