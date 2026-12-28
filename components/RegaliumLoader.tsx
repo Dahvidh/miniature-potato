@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — LOADER COMPONENT
+// Reusable Regalium loading presentation.
+// ============================================================
 "use client";
 
 export function RegaliumLoader() {
