@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — WHITEPAPER PAGE
-// Renders the project's public whitepaper.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  WHITEPAPER PAGE
+  Renders the project's public whitepaper.
+*/
 import Link from "next/link";
 
 const tokenAddress = "0xd3e8A81FABd94ee18BC55a911346822A301A9a0b";
