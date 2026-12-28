@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — SITE FOOTER
+// Renders footer navigation and project information.
+// ============================================================
 import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
