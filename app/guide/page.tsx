@@ -9,6 +9,7 @@
   Explains how to add RGLM to a wallet and the future conversion and cash-out process.
 */
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArrowUpRight, Wallet, Network, Coins, ShieldCheck, AlertTriangle } from "lucide-react";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 const TOKEN = "0xd3e8A81FABd94ee18bc55a911346822A301A9a0b";
 
-function Step({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
+function Step({ number, title, children }: { number: string; title: string; children: ReactNode }) {
   return (
     <article className="grid gap-4 border-t border-white/15 py-7 sm:grid-cols-[4rem_1fr] sm:gap-7">
       <span className="font-display text-3xl font-semibold text-amber-300/70">{number}</span>
