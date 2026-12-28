@@ -49,7 +49,7 @@ export function Navbar() {
             </div></div>}
           </div>
           */}
-          <a href="#stats" className="transition-colors duration-300 hover:text-amber-300">Tokenomics</a><a href="#lore" className="transition-colors duration-300 hover:text-amber-300">Development</a><a href="#ecosystem" className="transition-colors duration-300 hover:text-amber-300">Utility</a><a href="#faqs" className="transition-colors duration-300 hover:text-amber-300">FAQs</a><a href="#trailer" className="transition-colors duration-300 hover:text-amber-300">Community</a>
+          <a href="/guide" className="transition-colors duration-300 hover:text-amber-300">How to use RGLM</a><a href="#stats" className="transition-colors duration-300 hover:text-amber-300">Tokenomics</a><a href="#lore" className="transition-colors duration-300 hover:text-amber-300">Development</a><a href="#ecosystem" className="transition-colors duration-300 hover:text-amber-300">Utility</a><a href="#faqs" className="transition-colors duration-300 hover:text-amber-300">FAQs</a><a href="#trailer" className="transition-colors duration-300 hover:text-amber-300">Community</a>
         </div>
         {walletRequested ? <WalletConnectControl /> : <button onClick={() => setWalletRequested(true)} className="border border-amber-300/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-amber-200 transition-all duration-300 hover:bg-amber-300 hover:text-[#101722] active:translate-y-0.5 sm:text-sm">Connect wallet</button>}
       </nav>
