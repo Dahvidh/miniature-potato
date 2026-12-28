@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — FAQ SECTION
+// Renders frequently asked questions and answers.
+// ============================================================
 "use client";
 
 import { useState } from "react";
