@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — DASHBOARD PAGE
+// Renders the public presale and wallet dashboard.
+// ============================================================
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
