@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — TRAILER AND FOOTER COMPOSITION
+// Combines the trailer area with the footer composition.
+// ============================================================
 "use client";
 
 import { useState } from "react";
