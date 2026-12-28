@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — TRAILER SECTION
+// Displays the project trailer media section.
+// ============================================================
 import { Send, MessageCircle, X, ArrowUpRight } from "lucide-react";
 
 const socials = [
