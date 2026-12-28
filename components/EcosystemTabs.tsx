@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — ECOSYSTEM TABS
+// Displays the site's ecosystem and product information tabs.
+// ============================================================
 "use client";
 
 import { useState } from "react";
