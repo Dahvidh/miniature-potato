@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — ROOT APPLICATION LAYOUT
-// Defines the document shell, metadata, and global providers.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  ROOT APPLICATION LAYOUT
+  Defines the document shell, metadata, and global providers.
+*/
 import type { Metadata } from "next";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
 import { AppProviders } from "./providers";
