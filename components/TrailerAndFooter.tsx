@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — TRAILER AND FOOTER COMPOSITION
-// Combines the trailer area with the footer composition.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  TRAILER AND FOOTER COMPOSITION
+  Combines the trailer area with the footer composition.
+*/
 "use client";
 
 import { useState } from "react";
