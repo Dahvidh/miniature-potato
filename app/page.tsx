@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — HOME PAGE
+// Entry route for the Regalium website.
+// ============================================================
 import { Navbar } from "@/components/Navbar";
 import { HeroAtiasLegacy } from "@/components/HeroAtiasLegacy";
 import { WipMarquee } from "@/components/WipMarquee";
