@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — HOME PAGE COMPOSITION
+// Composes the homepage sections and primary site experience.
+// ============================================================
 "use client";
 import {useState} from "react";
 import {motion} from "framer-motion";
