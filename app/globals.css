@@ -1,3 +1,7 @@
+/* ============================================================
+ * REGALIUM WEBSITE — GLOBAL STYLES
+ * Shared design tokens, typography, and global styling.
+ * ============================================================ */
 @import "tailwindcss";
 
 @theme {
