@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — WALLET PROVIDER
-// Provides shared wallet connection state and wallet context.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  WALLET PROVIDER
+  Provides shared wallet connection state and wallet context.
+*/
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
