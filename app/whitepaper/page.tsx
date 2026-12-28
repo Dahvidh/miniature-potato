@@ -1,3 +1,7 @@
+// ============================================================
+// REGALIUM WEBSITE — WHITEPAPER PAGE
+// Renders the project's public whitepaper.
+// ============================================================
 import Link from "next/link";
 
 const tokenAddress = "0xd3e8A81FABd94ee18BC55a911346822A301A9a0b";
