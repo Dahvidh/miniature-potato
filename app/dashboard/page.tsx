@@ -1,7 +1,13 @@
-// ============================================================
-// REGALIUM WEBSITE — DASHBOARD PAGE
-// Renders the public presale and wallet dashboard.
-// ============================================================
+/*
+   ____  _____ ____    _    _     ___ _   _ __  __
+  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
+  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
+  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
+  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  REGALIUM WEBSITE
+  DASHBOARD PAGE
+  Renders the public presale and wallet dashboard.
+*/
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
