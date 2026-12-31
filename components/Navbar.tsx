@@ -29,7 +29,7 @@ export function Navbar() {
   const [walletRequested, setWalletRequested] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const linkClass = "block py-3 text-sm font-medium text-slate-200 transition-colors hover:text-amber-300";
+  const linkClass = "block rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:bg-[#1b2b3e] hover:text-amber-200 hover:shadow-[5px_5px_10px_rgba(0,0,0,0.28),-5px_-5px_10px_rgba(255,255,255,0.035)] active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.3),inset_-4px_-4px_8px_rgba(255,255,255,0.035)]";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6">
@@ -49,7 +49,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className={`inline-flex h-11 w-11 items-center justify-center border text-white transition-all duration-300 md:hidden ${menuOpen ? "border-white/10 bg-[#111e2d] shadow-[inset_5px_5px_10px_rgba(0,0,0,0.42),inset_-5px_-5px_10px_rgba(255,255,255,0.055)] text-amber-200" : "border-white/15 bg-white/[0.06] backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:bg-white/[0.10] hover:text-amber-300"}`}
+          className={`inline-flex h-11 w-11 items-center justify-center border text-white transition-all duration-300 md:hidden ${menuOpen ? "border-white/[0.06] bg-[#172536] text-amber-200 shadow-[inset_5px_5px_10px_rgba(0,0,0,0.42),inset_-5px_-5px_10px_rgba(255,255,255,0.055)]" : "border-white/15 bg-white/[0.06] backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:bg-white/[0.10] hover:text-amber-300"}`}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -59,14 +59,14 @@ export function Navbar() {
         </button>
 
         {menuOpen && (
-          <div id="mobile-navigation" className="absolute left-0 right-0 top-full border border-white/10 bg-[#111e2d] px-6 pb-6 pt-4 shadow-[inset_7px_7px_16px_rgba(0,0,0,0.42),inset_-7px_-7px_16px_rgba(255,255,255,0.045),0_18px_38px_rgba(0,0,0,0.35)] md:hidden">
-            <div className="divide-y divide-white/10">
+          <div id="mobile-navigation" className="absolute left-0 right-0 top-full border border-white/[0.07] bg-[#172536] px-4 pb-5 pt-4 shadow-[8px_8px_20px_rgba(0,0,0,0.38),-6px_-6px_18px_rgba(255,255,255,0.045),0_22px_42px_rgba(0,0,0,0.34)] md:hidden">
+            <div className="space-y-1 rounded-2xl bg-[#152334] p-2 shadow-[inset_5px_5px_10px_rgba(0,0,0,0.28),inset_-5px_-5px_10px_rgba(255,255,255,0.025)]">
               {links.map((link) => (
                 <a key={link.href} href={link.href} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</a>
               ))}
             </div>
-            <div className="mt-5 border-t border-white/15 pt-5">
-              {walletRequested ? <WalletConnectControl /> : <button type="button" onClick={() => setWalletRequested(true)} className="w-full border border-amber-300/60 px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-amber-200 transition-all duration-300 hover:bg-amber-300 hover:text-[#101722]">Connect wallet</button>}
+            <div className="mt-4 pt-1">
+              {walletRequested ? <WalletConnectControl /> : <button type="button" onClick={() => setWalletRequested(true)} className="w-full rounded-xl border border-white/[0.08] bg-[#1a2b3e] px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-amber-200 shadow-[5px_5px_10px_rgba(0,0,0,0.3),-5px_-5px_10px_rgba(255,255,255,0.035)] transition-all duration-300 hover:text-amber-100 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.32),inset_-4px_-4px_8px_rgba(255,255,255,0.035)]">Connect wallet</button>}
             </div>
           </div>
         )}
