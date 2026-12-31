@@ -60,7 +60,7 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faqs" className="bg-[#0B131E] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+    <section id="faqs" className="bg-transparent px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
       <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300">
@@ -81,7 +81,7 @@ export function FAQSection() {
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={faq.question} className="overflow-hidden border border-white/10 bg-white/[0.025] px-4 sm:px-5">
+              <div key={faq.question} className="glass-panel overflow-hidden rounded-2xl border border-white/15 px-4 sm:px-5 transition-colors duration-300">
                 <button
                   type="button"
                   className="group flex min-h-16 w-full items-center gap-3 py-5 text-left sm:gap-5 sm:py-6"
