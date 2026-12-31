@@ -58,18 +58,31 @@ export function Navbar() {
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
 
-        {menuOpen && (
-          <div id="mobile-navigation" className="absolute left-0 right-0 top-full border border-white/[0.07] bg-[#172536] px-4 pb-5 pt-4 shadow-[8px_8px_20px_rgba(0,0,0,0.38),-6px_-6px_18px_rgba(255,255,255,0.045),0_22px_42px_rgba(0,0,0,0.34)] md:hidden">
-            <div className="space-y-1 rounded-2xl bg-[#152334] p-2 shadow-[inset_5px_5px_10px_rgba(0,0,0,0.28),inset_-5px_-5px_10px_rgba(255,255,255,0.025)]">
-              {links.map((link) => (
-                <a key={link.href} href={link.href} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</a>
-              ))}
-            </div>
-            <div className="mt-4 pt-1">
-              {walletRequested ? <WalletConnectControl /> : <button type="button" onClick={() => setWalletRequested(true)} className="w-full rounded-xl border border-white/[0.08] bg-[#1a2b3e] px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-amber-200 shadow-[5px_5px_10px_rgba(0,0,0,0.3),-5px_-5px_10px_rgba(255,255,255,0.035)] transition-all duration-300 hover:text-amber-100 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.32),inset_-4px_-4px_8px_rgba(255,255,255,0.035)]">Connect wallet</button>}
-            </div>
+        <div
+          id="mobile-navigation"
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
+          className={`absolute left-0 right-0 top-full z-20 overflow-hidden px-4 transition-all duration-300 ease-out md:hidden ${
+            menuOpen
+              ? "visible translate-y-2 scale-100 border border-white/[0.07] rounded-2xl bg-[#172536] pb-5 pt-4 opacity-100 shadow-[9px_9px_22px_rgba(0,0,0,0.42),-7px_-7px_20px_rgba(255,255,255,0.045),0_22px_42px_rgba(0,0,0,0.34)]"
+              : "invisible -translate-y-1 scale-[0.98] rounded-2xl border border-white/15 bg-white/[0.07] py-0 opacity-0 shadow-[0_8px_28px_rgba(0,0,0,0.18)] backdrop-blur-2xl"
+          }`}
+        >
+          <div className={`rounded-xl p-2 transition-all duration-300 ${
+            menuOpen
+              ? "space-y-1 bg-[#152334] shadow-[inset_6px_6px_12px_rgba(0,0,0,0.34),inset_-6px_-6px_12px_rgba(255,255,255,0.035)]"
+              : "space-y-1 bg-white/[0.035] shadow-none"
+          }`}>
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</a>
+            ))}
           </div>
-        )}
+          <div className={`mt-4 pt-1 transition-all duration-300 ${
+            menuOpen ? "opacity-100" : "opacity-0"
+          }`}>
+            {walletRequested ? <WalletConnectControl /> : <button type="button" onClick={() => setWalletRequested(true)} className="w-full rounded-xl border border-white/[0.08] bg-[#1a2b3e] px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-amber-200 shadow-[5px_5px_10px_rgba(0,0,0,0.3),-5px_-5px_10px_rgba(255,255,255,0.035)] transition-all duration-300 hover:text-amber-100 active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.32),inset_-4px_-4px_8px_rgba(255,255,255,0.035)]">Connect wallet</button>}
+          </div>
+        </div>
       </nav>
     </header>
   );
