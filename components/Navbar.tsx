@@ -49,7 +49,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-white transition-colors hover:border-amber-300/60 hover:text-amber-300 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-amber-300 md:hidden"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
