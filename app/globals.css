@@ -129,3 +129,173 @@ select,
 textarea {
   background-color: rgba(255, 255, 255, 0.07) !important;
 }
+
+
+/* REGALIUM LOADER MOTION SYSTEM
+   Restore the animated emblem, orbital light, moving star field and progress sweep. */
+.regalium-loader {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(24, 62, 91, 0.34) 0%, rgba(5, 15, 27, 0.2) 34%, transparent 66%),
+    radial-gradient(ellipse at 18% 82%, rgba(20, 69, 93, 0.16), transparent 42%),
+    radial-gradient(ellipse at 84% 18%, rgba(174, 119, 43, 0.12), transparent 38%),
+    #03070d !important;
+}
+.regalium-loader::before,
+.regalium-loader::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+}
+.regalium-loader::before {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(109, 192, 231, .22) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 24%, rgba(230, 190, 115, .22) 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 72%, rgba(130, 190, 220, .2) 0 1px, transparent 2px),
+    radial-gradient(circle at 34% 78%, rgba(230, 190, 115, .16) 0 1px, transparent 2px);
+  background-size: 230px 230px, 310px 310px, 270px 270px, 350px 350px;
+  animation: regalium-star-drift 38s linear infinite;
+  opacity: .8;
+}
+.regalium-loader::after {
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, .44) 100%);
+}
+.regalium-loader-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .9;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(190, 224, 245, .72), transparent 100%),
+    radial-gradient(1px 1px at 27% 68%, rgba(224, 190, 128, .7), transparent 100%),
+    radial-gradient(1.5px 1.5px at 73% 31%, rgba(190, 224, 245, .7), transparent 100%),
+    radial-gradient(1px 1px at 86% 76%, rgba(224, 190, 128, .65), transparent 100%),
+    radial-gradient(1px 1px at 51% 12%, rgba(255, 255, 255, .55), transparent 100%);
+  background-size: 100% 100%;
+  animation: regalium-stars-breathe 5.5s ease-in-out infinite alternate;
+}
+.regalium-loader-stage {
+  position: relative;
+  display: grid;
+  width: min(78vw, 390px);
+  aspect-ratio: 1.55 / 1;
+  place-items: center;
+  isolation: isolate;
+}
+.regalium-loader-mark {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  animation: regalium-mark-float 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(86, 174, 218, .16)) drop-shadow(0 12px 28px rgba(0, 0, 0, .38));
+}
+.regalium-loader-mark img {
+  display: block;
+  width: min(70vw, 287px);
+  height: auto;
+  object-fit: contain;
+  animation: regalium-mark-glow 3.8s ease-in-out infinite alternate;
+}
+.regalium-loader-orbit {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 92%;
+  height: 66%;
+  border: 1px solid rgba(123, 190, 224, .2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-17deg);
+  box-shadow: 0 0 18px rgba(70, 161, 208, .07), inset 0 0 18px rgba(70, 161, 208, .035);
+  pointer-events: none;
+}
+.regalium-loader-orbit-one {
+  animation: regalium-orbit-turn 13s linear infinite;
+}
+.regalium-loader-orbit-two {
+  width: 76%;
+  height: 92%;
+  border-color: rgba(218, 177, 105, .18);
+  transform: translate(-50%, -50%) rotate(58deg);
+  animation: regalium-orbit-turn-reverse 18s linear infinite;
+}
+.regalium-loader-sweep {
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(137, 211, 245, .78), rgba(231, 190, 116, .42), transparent);
+  filter: blur(.3px);
+  box-shadow: 0 0 12px rgba(112, 197, 236, .42);
+  animation: regalium-light-sweep 3.6s ease-in-out infinite;
+}
+.regalium-loader-track {
+  position: relative;
+  width: min(46vw, 190px);
+  height: 2px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(190, 213, 228, .14);
+  box-shadow: 0 0 12px rgba(76, 157, 199, .1);
+}
+.regalium-loader-track span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(112, 195, 235, .95), rgba(232, 192, 117, .9), transparent);
+  box-shadow: 0 0 10px rgba(112, 195, 235, .55);
+  animation: regalium-progress-glide 1.7s ease-in-out infinite;
+}
+@keyframes regalium-star-drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(3%, -2%, 0) rotate(8deg); }
+}
+@keyframes regalium-stars-breathe {
+  from { opacity: .42; transform: scale(1); }
+  to { opacity: .95; transform: scale(1.035); }
+}
+@keyframes regalium-mark-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(1deg); }
+}
+@keyframes regalium-mark-glow {
+  from { filter: brightness(.94) drop-shadow(0 0 4px rgba(105, 190, 230, .08)); }
+  to { filter: brightness(1.08) drop-shadow(0 0 15px rgba(105, 190, 230, .28)); }
+}
+@keyframes regalium-orbit-turn {
+  from { transform: translate(-50%, -50%) rotate(-17deg); }
+  to { transform: translate(-50%, -50%) rotate(343deg); }
+}
+@keyframes regalium-orbit-turn-reverse {
+  from { transform: translate(-50%, -50%) rotate(58deg); }
+  to { transform: translate(-50%, -50%) rotate(-302deg); }
+}
+@keyframes regalium-light-sweep {
+  0%, 100% { opacity: .12; transform: translateY(-22px) scaleX(.55); }
+  50% { opacity: .95; transform: translateY(20px) scaleX(1); }
+}
+@keyframes regalium-progress-glide {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(315%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .regalium-loader::before,
+  .regalium-loader-stars,
+  .regalium-loader-mark,
+  .regalium-loader-mark img,
+  .regalium-loader-orbit,
+  .regalium-loader-sweep,
+  .regalium-loader-track span {
+    animation: none !important;
+  }
+}
