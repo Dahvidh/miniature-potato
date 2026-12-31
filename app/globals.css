@@ -61,3 +61,121 @@ button, a { cursor: pointer; }
 @keyframes regalium-rune-breathe{0%,100%{opacity:.35;letter-spacing:.5em}50%{opacity:.8;letter-spacing:.65em}}
 @media(max-width:640px){.regalium-loader-stage{height:220px}.regalium-loader-orbit{width:250px;height:88px}.regalium-loader-orbit-two{width:215px;height:70px}}
 @media(prefers-reduced-motion:reduce){.regalium-loader-mark,.regalium-loader-track span,.regalium-loader-orbit,.regalium-loader-sweep,.regalium-loader-rune{animation:none!important}}
+
+
+/* REGALIUM GLASS SYSTEM — translucent surfaces, restrained highlights and depth. */
+:root {
+  --glass-fill: rgba(16, 29, 43, .56);
+  --glass-fill-strong: rgba(11, 19, 30, .76);
+  --glass-line: rgba(226, 232, 240, .13);
+  --glass-highlight: rgba(255, 255, 255, .07);
+  --glass-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(92, 67, 120, .18), transparent 34rem),
+    radial-gradient(ellipse at 88% 36%, rgba(198, 145, 55, .09), transparent 32rem),
+    #0B131E;
+}
+.regalium-hero {
+  background:
+    radial-gradient(ellipse at 76% 22%, rgba(194, 145, 70, .12), transparent 34rem),
+    radial-gradient(ellipse at 18% 72%, rgba(75, 105, 139, .12), transparent 38rem),
+    #0B131E;
+}
+.regalium-hero > .absolute.inset-0 { background: transparent; }
+
+/* Navigation and floating menus */
+header nav,
+header [id="mobile-navigation"] {
+  background: rgba(11, 19, 30, .68) !important;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+header nav { border-bottom-color: rgba(255,255,255,.18); }
+header [id="mobile-navigation"] { background: rgba(11, 19, 30, .86) !important; }
+
+/* Homepage feature surfaces */
+.regalium-hero aside,
+#stats .grid > div:last-child,
+#ecosystem [class*="border-t"][class*="pt-8"],
+#trailer .divide-y,
+#faqs .border-b {
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.regalium-hero aside { border-left: 1px solid var(--glass-line); padding: 1.5rem; }
+#stats .grid > div:last-child { border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); }
+#ecosystem [class*="border-t"][class*="pt-8"] { border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); }
+#trailer .divide-y { border-radius: 1.25rem; padding-inline: clamp(1rem, 3vw, 2rem); }
+#faqs .border-b { border-color: rgba(255,255,255,.09); }
+#faqs .border-b + .border-b { border-top: 0; }
+#faqs .border-t.border-white\/15 { border-color: transparent; }
+
+/* Guide: step panels, network details and safety callouts */
+main section article,
+main section aside,
+main section [class*="bg-[#0B131E]"],
+main section [class*="bg-[#101B29]"] {
+  border-color: var(--glass-line);
+}
+main:has(.text-\\[10px\\].uppercase) section article {
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-block: .75rem;
+}
+main:has(.text-\\[10px\\].uppercase) section aside,
+main:has(.text-\\[10px\\].uppercase) section [class*="bg-[#0B131E]"] {
+  background: rgba(11, 19, 30, .58) !important;
+  border: 1px solid var(--glass-line);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* Presale modal and dashboard panels */
+[role="dialog"],
+.fixed.inset-0.z-\\[60\\] > div {
+  background: rgba(15, 30, 45, .82) !important;
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 30px 90px rgba(0,0,0,.5), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+}
+main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"],
+main.min-h-screen.bg-\\[\\#0B131E\\] section[class*="border-y"] {
+  background: rgba(16, 29, 43, .52);
+  border-color: var(--glass-line);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"] { padding: 1.25rem; }
+
+/* Inputs and secondary controls share the frosted surface language. */
+input, select, textarea {
+  background-color: rgba(5, 12, 22, .58);
+  border-color: rgba(255,255,255,.16);
+}
+button:not(.regalium-primary-cta):not([type="submit"]):hover,
+a:hover {
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-transparency: reduce) {
+  header nav, header [id="mobile-navigation"], .regalium-hero aside,
+  #stats .grid > div:last-child, #ecosystem [class*="border-t"][class*="pt-8"],
+  #trailer .divide-y, #faqs .border-b, main section article, main section aside {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #101d2b !important;
+  }
+}
