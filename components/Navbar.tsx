@@ -61,6 +61,7 @@ export function Navbar() {
         <div
           id="mobile-navigation"
           aria-hidden={!menuOpen}
+          data-open={menuOpen ? "true" : "false"}
           inert={!menuOpen}
           className={`absolute left-0 right-0 top-full z-20 overflow-hidden px-4 transition-all duration-300 ease-out md:hidden ${
             menuOpen
@@ -68,11 +69,7 @@ export function Navbar() {
               : "invisible -translate-y-1 scale-[0.98] rounded-2xl border border-white/15 bg-white/[0.07] py-0 opacity-0 shadow-[0_8px_28px_rgba(0,0,0,0.18)] backdrop-blur-2xl"
           }`}
         >
-          <div className={`rounded-xl p-2 transition-all duration-300 ${
-            menuOpen
-              ? "space-y-1 bg-[#152334] shadow-[inset_6px_6px_12px_rgba(0,0,0,0.34),inset_-6px_-6px_12px_rgba(255,255,255,0.035)]"
-              : "space-y-1 bg-white/[0.035] shadow-none"
-          }`}>
+          <div className="space-y-1">
             {links.map((link) => (
               <a key={link.href} href={link.href} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</a>
             ))}
