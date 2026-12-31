@@ -66,7 +66,7 @@ export function AddRglmToWalletButton() {
         type="button"
         onClick={() => void addToken()}
         disabled={busy}
-        className="inline-flex items-center gap-3 border border-amber-300/60 px-6 py-4 text-sm font-bold uppercase tracking-wide text-amber-200 transition duration-300 hover:bg-amber-300 hover:text-[#101722] active:translate-y-1 disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex items-center gap-4 bg-amber-300 px-6 py-4 text-sm font-bold uppercase tracking-wide text-[#101722] transition duration-300 hover:bg-amber-200 active:translate-y-1 disabled:cursor-wait disabled:opacity-60"
       >
         <Plus className="h-4 w-4" />
         {busy ? "Adding RGLM…" : "Add RGLM to wallet"}
