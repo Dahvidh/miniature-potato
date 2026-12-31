@@ -11,6 +11,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AddRglmToWalletButton } from "@/components/AddRglmToWalletButton";
 
 const allocations = [
   { label: "Team allocation", target: 40, color: "bg-amber-300" },
@@ -63,6 +64,11 @@ export function StatsCounter() {
               <div><p className="text-sm font-medium text-white">{item.label}</p><div className="mt-3 h-px w-full bg-white/15"><div className={`h-px ${item.color}`} style={{ width: `${item.target}%` }} /></div></div>
               <p className="font-display text-3xl font-semibold tracking-[-.04em] text-white"><AnimatedNumber target={item.target} suffix="%" /></p>
             </div>)}
+          </div>
+          <div className="mt-12 border-t border-white/15 pt-8">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[.18em] text-amber-300">Already have RGLM?</p>
+            <p className="mb-5 max-w-md text-sm leading-relaxed text-slate-400">Add the RGLM token to your wallet on Polygon Amoy so your balance is easy to find.</p>
+            <AddRglmToWalletButton />
           </div>
         </div>
       </div>
