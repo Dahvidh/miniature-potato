@@ -1,9 +1,9 @@
 /*
    ____  _____ ____    _    _     ___ _   _ __  __
-  |  _ \| ____/ ___|  / \  | |   |_ _| | | |  \/  |
-  | |_) |  _|| |  _  / _ \ | |    | || | | | |\/| |
-  |  _ <| |__| |_| |/ ___ \| |___ | || |_| | |  | |
-  |_| \_\_____\____/_/   \_\_____|___|\___/|_|  |_|
+  |  _ \\| ____/ ___|  / \\  | |   |_ _| | | |  \\/  |
+  | |_) |  _|| |  _  / _ \\ | |    | || | | | |\\/| |
+  |  _ <| |__| |_| |/ ___ \\| |___ | || |_| | |  | |
+  |_| \\_\\_____\\____/_/   \\_\\_____|___|\\___/|_|  |_|
   REGALIUM WEBSITE
   FAQ SECTION
   Renders frequently asked questions and answers.
@@ -60,43 +60,43 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faqs" className="bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+    <section id="faqs" className="bg-[#0B131E] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300">
+          <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300">
             <span className="h-px w-8 bg-amber-300" /> THE BASICS
           </p>
           <h2 className="max-w-xl font-display text-5xl font-semibold leading-[.94] tracking-[-.065em] text-white sm:text-7xl">
             Still figuring out RGLM?
           </h2>
-          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-slate-400">
             Start here. These are the things people usually want to know before they get involved.
           </p>
-          <a href="/whitepaper" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-4">
+          <a href="/whitepaper" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition-all duration-300 hover:gap-4">
             Read the whitepaper <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div className="border-t border-white/15">
+        <div className="min-w-0 space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={faq.question} className="border-b border-white/15">
+              <div key={faq.question} className="overflow-hidden border border-white/10 bg-white/[0.025] px-4 sm:px-5">
                 <button
                   type="button"
-                  className="group flex w-full items-center gap-5 py-6 text-left sm:py-7"
+                  className="group flex min-h-16 w-full items-center gap-3 py-5 text-left sm:gap-5 sm:py-6"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                 >
-                  <span className="w-7 shrink-0 text-xs tabular-nums text-amber-300/70">0{index + 1}</span>
-                  <span className="flex-1 font-display text-xl font-semibold leading-tight tracking-[-.035em] text-white transition-colors duration-300 group-hover:text-amber-200 sm:text-2xl">
+                  <span className="w-6 shrink-0 text-[11px] tabular-nums text-amber-300/70 sm:w-7 sm:text-xs">0{index + 1}</span>
+                  <span className="min-w-0 flex-1 font-display text-lg font-semibold leading-snug tracking-[-.035em] text-white transition-colors duration-300 group-hover:text-amber-200 sm:text-2xl">
                     {faq.question}
                   </span>
                   <ChevronDown className={`h-5 w-5 shrink-0 text-amber-300 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
-                    <p className="max-w-2xl pb-7 pl-12 pr-5 text-sm leading-relaxed text-slate-400 sm:pl-12 sm:text-base">
+                    <p className="max-w-2xl pb-5 pl-9 pr-2 text-sm leading-relaxed text-slate-400 sm:pb-6 sm:pl-12 sm:pr-5 sm:text-base">
                       {faq.answer}
                     </p>
                   </div>
