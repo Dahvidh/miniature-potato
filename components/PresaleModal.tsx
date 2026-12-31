@@ -189,7 +189,7 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-md rounded-3xl bg-[#132236] border border-white/15 p-7 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-3xl bg-white/[0.07] backdrop-blur-2xl border border-white/20 p-7 shadow-2xl">
         <button
           onClick={onClose}
           aria-label="Close presale"
@@ -204,7 +204,7 @@ export function PresaleModal({ open: isOpen, onClose }: { open: boolean; onClose
         <p className="mt-2 text-sm text-slate-300">
           Buy RGLM directly through the official presale contract on Polygon Amoy.
         </p>
-        <div className="mt-5 rounded-xl bg-black/30 border border-white/10 p-4">
+        <div className="mt-5 rounded-xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-4">
           <p className="text-xs text-slate-400">Amount to receive</p>
           <p className="mt-1 text-xl font-bold text-amber-300">{estimatedTokens} RGLM</p>
         </div>
