@@ -12,7 +12,6 @@
 
 import { useOpenPresale } from "@/components/PresaleProvider";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { AddRglmToWalletButton } from "@/components/AddRglmToWalletButton";
 
 export function HeroAtiasLegacy() {
   const onOpenRegister = useOpenPresale();
@@ -41,7 +40,6 @@ export function HeroAtiasLegacy() {
             <a href="#ecosystem" className="group inline-flex items-center gap-3 py-3 text-sm font-semibold text-white/75 transition-colors duration-300 hover:text-amber-300">
               How it fits together <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1 group-hover:translate-x-1" />
             </a>
-            <AddRglmToWalletButton />
           </div>
         </div>
         <aside className="hero-enter hero-enter-4 border-l border-white/15 pl-6 lg:mb-2 lg:pl-8">
