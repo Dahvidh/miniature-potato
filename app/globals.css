@@ -1,38 +1,36 @@
 @import "tailwindcss";
 
 /*
- * REGALIUM RADIUS SYSTEM — consistent corner geometry across every route.
- * Full-circle utilities remain circular; surfaces and controls use a small,
- * deliberate radius scale so no section or button feels unrelated.
+ * REGALIUM RADIUS SYSTEM
+ * One consistent corner radius across panels, cards, navigation and controls.
+ * Intentional pills and circles remain fully rounded.
  */
 :root {
-  --radius-surface: 18px;
-  --radius-control: 12px;
-  --radius-detail: 8px;
+  --radius-ui: 14px;
+  --radius-pill: 9999px;
 }
 
-/* Normalize Tailwind rounded utilities on ordinary UI elements while
-   preserving intentional full-pill and circular treatments. */
+/* All standard rounded utility elements use the same curve. */
 [class*="rounded-"]:not([class*="rounded-full"]) {
-  border-radius: var(--radius-surface) !important;
+  border-radius: var(--radius-ui) !important;
 }
 
-/* Interactive controls use one consistent, slightly tighter corner. */
+/* Buttons and form controls follow the same radius as surrounding surfaces. */
 button,
 [role="button"],
 input,
 select,
 textarea,
 .regalium-primary-cta {
-  border-radius: var(--radius-control) !important;
+  border-radius: var(--radius-ui) !important;
 }
 
-/* Keep compact chips and badges visually quieter than large surfaces. */
-[ class*="rounded-full" ] {
-  border-radius: 9999px !important;
+/* Preserve deliberate pill and circular treatments. */
+[class*="rounded-full"] {
+  border-radius: var(--radius-pill) !important;
 }
 
-/* Glass surfaces share the same edge geometry across sections and overlays. */
+/* Normalize major glass surfaces and overlays to the same radius. */
 header nav,
 header [id="mobile-navigation"],
 .regalium-hero aside,
@@ -46,5 +44,5 @@ main:has(.text-\\[10px\\].uppercase) section aside,
 .fixed.inset-0.z-\\[60\\] > div,
 main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"],
 main.min-h-screen.bg-\\[\\#0B131E\\] section[class*="border-y"] {
-  border-radius: var(--radius-surface) !important;
+  border-radius: var(--radius-ui) !important;
 }
