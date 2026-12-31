@@ -124,15 +124,15 @@ main section [class*="bg-[#0B131E]"],
 main section [class*="bg-[#101B29]"] {
   border-color: var(--glass-line);
 }
-main:has(.text-\\[10px\\].uppercase) section article {
+main:has(.text-\[10px\].uppercase) section article {
   background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
   border: 1px solid rgba(255,255,255,.09);
   border-radius: 1rem;
   padding: 1.25rem;
   margin-block: .75rem;
 }
-main:has(.text-\\[10px\\].uppercase) section aside,
-main:has(.text-\\[10px\\].uppercase) section [class*="bg-[#0B131E]"] {
+main:has(.text-\[10px\].uppercase) section aside,
+main:has(.text-\[10px\].uppercase) section [class*="bg-[#0B131E]"] {
   background: rgba(11, 19, 30, .58) !important;
   border: 1px solid var(--glass-line);
   border-radius: 1rem;
@@ -143,15 +143,15 @@ main:has(.text-\\[10px\\].uppercase) section [class*="bg-[#0B131E]"] {
 
 /* Presale modal and dashboard panels */
 [role="dialog"],
-.fixed.inset-0.z-\\[60\\] > div {
+.fixed.inset-0.z-\[60\] > div {
   background: rgba(15, 30, 45, .82) !important;
   border: 1px solid rgba(255,255,255,.17);
   box-shadow: 0 30px 90px rgba(0,0,0,.5), inset 0 1px 0 var(--glass-highlight);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   backdrop-filter: blur(26px) saturate(160%);
 }
-main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"],
-main.min-h-screen.bg-\\[\\#0B131E\\] section[class*="border-y"] {
+main.min-h-screen.bg-\[\#0B131E\] .grid > div[class*="bg-[#101D2B]"],
+main.min-h-screen.bg-\[\#0B131E\] section[class*="border-y"] {
   background: rgba(16, 29, 43, .52);
   border-color: var(--glass-line);
   border-radius: 1rem;
@@ -159,7 +159,7 @@ main.min-h-screen.bg-\\[\\#0B131E\\] section[class*="border-y"] {
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
 }
-main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"] { padding: 1.25rem; }
+main.min-h-screen.bg-\[\#0B131E\] .grid > div[class*="bg-[#101D2B]"] { padding: 1.25rem; }
 
 /* Inputs and secondary controls share the frosted surface language. */
 input, select, textarea {
