@@ -88,13 +88,34 @@ footer {
 }
 
 /* Shared glass treatment for navigation and floating menus. */
-header nav,
-header [id="mobile-navigation"] {
+header nav {
   background: rgba(12, 25, 40, 0.58) !important;
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
   backdrop-filter: blur(var(--glass-blur)) saturate(155%);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* The mobile menu is a single, opaque neumorphic object while open.
+   Do not let the global glass treatment override this surface. */
+#mobile-navigation[data-open="true"] {
+  background: #172536 !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow:
+    11px 11px 24px rgba(0, 0, 0, 0.42),
+    -9px -9px 22px rgba(255, 255, 255, 0.045),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.025) !important;
+}
+
+/* When collapsed, the same panel returns to translucent glass. */
+#mobile-navigation[data-open="false"] {
+  background: rgba(12, 25, 40, 0.56) !important;
+  border: 1px solid var(--glass-border) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(155%) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2) !important;
 }
 
 /* Distinct content surfaces use a visible translucent fill, not opaque dark paint. */
