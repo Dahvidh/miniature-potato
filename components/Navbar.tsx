@@ -33,7 +33,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 py-3 sm:px-6">
-      <nav className="relative mx-auto flex max-w-7xl items-center justify-between border-b border-white/15 bg-[#0B131E]/90 px-2 py-3 backdrop-blur-md sm:px-4">
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between bg-[#0B131E]/90 px-2 py-3 backdrop-blur-md sm:px-4">
         <a href="/" className="group flex items-center gap-2.5" aria-label="Regalium Tokens home" onClick={() => setMenuOpen(false)}>
           <img src="/regalium-logo.svg" alt="Regalium Tokens" width="38" height="38" className="h-9 w-9 object-contain transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105" />
           <span className="font-display text-lg font-semibold tracking-[-.04em] text-white sm:text-xl">Regalium Tokens</span>
