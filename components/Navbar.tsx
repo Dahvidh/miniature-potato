@@ -49,7 +49,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-amber-300 md:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center border text-white transition-all duration-300 md:hidden ${menuOpen ? "border-white/10 bg-[#111e2d] shadow-[inset_5px_5px_10px_rgba(0,0,0,0.42),inset_-5px_-5px_10px_rgba(255,255,255,0.055)] text-amber-200" : "border-white/15 bg-white/[0.06] backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:bg-white/[0.10] hover:text-amber-300"}`}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -59,7 +59,7 @@ export function Navbar() {
         </button>
 
         {menuOpen && (
-          <div id="mobile-navigation" className="absolute left-0 right-0 top-full border border-white/15 bg-white/[0.07] backdrop-blur-2xl px-6 pb-6 pt-4 shadow-2xl md:hidden">
+          <div id="mobile-navigation" className="absolute left-0 right-0 top-full border border-white/10 bg-[#111e2d] px-6 pb-6 pt-4 shadow-[inset_7px_7px_16px_rgba(0,0,0,0.42),inset_-7px_-7px_16px_rgba(255,255,255,0.045),0_18px_38px_rgba(0,0,0,0.35)] md:hidden">
             <div className="divide-y divide-white/10">
               {links.map((link) => (
                 <a key={link.href} href={link.href} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</a>
