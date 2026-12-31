@@ -44,7 +44,7 @@ function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: stri
 
 export function StatsCounter() {
   return (
-    <section id="stats" className="bg-[#101B29] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
+    <section id="stats" className="bg-transparent px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-24">
         <div>
           <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> RGLM TOKENOMICS</p>
