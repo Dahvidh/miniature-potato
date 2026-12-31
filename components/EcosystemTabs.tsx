@@ -24,7 +24,7 @@ export function EcosystemTabs() {
   const active = pillars.find((pillar) => pillar.id === activeId) ?? pillars[0];
   const Icon = active.icon;
   return (
-    <section id="ecosystem" className="bg-[#0B131E] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+    <section id="ecosystem" className="bg-transparent px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
           <div><p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-amber-300"><span className="h-px w-8 bg-amber-300" /> WHERE RGLM FITS</p><h2 className="max-w-3xl font-display text-5xl font-semibold leading-[.95] tracking-[-.065em] text-white sm:text-7xl">One token, connecting games and players.</h2></div>
@@ -39,7 +39,7 @@ export function EcosystemTabs() {
               </button>;
             })}
           </div>
-          <div key={active.id} className="grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-[5rem_1fr] sm:gap-10">
+          <div key={active.id} className="glass-panel grid gap-8 rounded-3xl border border-white/15 p-6 pt-8 sm:grid-cols-[5rem_1fr] sm:gap-10 sm:p-8">
             <div className="flex h-14 w-14 items-center justify-center border border-amber-300/40 text-amber-300"><Icon className="h-6 w-6" strokeWidth={1.5} /></div>
             <div>
               <div className="flex flex-wrap items-center gap-3"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-amber-300">{active.label} / RGLM</span>{active.id !== "own" && <span className="text-[10px] font-bold uppercase tracking-[.16em] text-white/45">In development</span>}</div>
