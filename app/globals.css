@@ -10,7 +10,14 @@
   --radius-pill: 9999px;
 }
 
-/* All standard rounded utility elements use the same curve. */
+/* Apply the same curve to every element that draws a Tailwind border,
+   including section dividers, bordered wrappers, cards and controls. */
+[class*="border"],
+[style*="border"] {
+  border-radius: var(--radius-ui) !important;
+}
+
+/* Standard rounded utilities use the shared radius as well. */
 [class*="rounded-"]:not([class*="rounded-full"]) {
   border-radius: var(--radius-ui) !important;
 }
