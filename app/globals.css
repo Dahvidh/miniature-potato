@@ -53,3 +53,79 @@ main.min-h-screen.bg-\\[\\#0B131E\\] .grid > div[class*="bg-[#101D2B]"],
 main.min-h-screen.bg-\\[\\#0B131E\\] section[class*="border-y"] {
   border-radius: var(--radius-ui) !important;
 }
+
+
+/* REGALIUM GLASSMORPHISM SYSTEM
+   Translucent surfaces let the page atmosphere remain visible beneath them. */
+:root {
+  --glass-surface: rgba(255, 255, 255, 0.055);
+  --glass-surface-strong: rgba(255, 255, 255, 0.085);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-blur: 22px;
+}
+
+html {
+  background: #08111d;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(41, 91, 128, 0.24), transparent 38%),
+    radial-gradient(ellipse at 86% 38%, rgba(174, 119, 43, 0.12), transparent 34%),
+    linear-gradient(145deg, #08111d 0%, #0b1725 48%, #08111d 100%);
+  background-attachment: fixed;
+}
+
+/* Main content bands remain tinted, but are no longer opaque slabs. */
+#stats,
+#ecosystem,
+#faqs,
+#trailer,
+footer {
+  background-color: rgba(8, 17, 29, 0.28) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Shared glass treatment for navigation and floating menus. */
+header nav,
+header [id="mobile-navigation"] {
+  background: rgba(12, 25, 40, 0.58) !important;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* Distinct content surfaces use a visible translucent fill, not opaque dark paint. */
+#stats .glass-panel,
+#ecosystem .glass-panel,
+#trailer .glass-panel,
+#faqs .glass-panel,
+.glass-surface {
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+}
+
+#faqs .glass-panel:hover,
+.glass-surface:hover {
+  background: var(--glass-surface-strong) !important;
+}
+
+[role="dialog"],
+.fixed.inset-0.z-\\[60\\] > div {
+  background: rgba(15, 31, 48, 0.72) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Keep small text and controls legible over changing backdrops. */
+input,
+select,
+textarea {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
